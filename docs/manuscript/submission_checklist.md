@@ -1,6 +1,6 @@
 # TNSRE submission checklist
 
-Updated 2026-11-17.
+Updated 2026-11-29.
 
 ## Limits and charges
 
@@ -23,6 +23,23 @@ papers submitted in 2025, the APC is US$2075 plus applicable local taxes." The 2
 Confirm the 2026 APC in the submission system before paying. Per the guidelines page, IEEE members receive a
 5 % discount and IEEE Society members 20 %; discounts cannot be combined and do not apply to students.
 
+## Overlapping conference abstract (disclosed in the cover letter)
+
+* **Conference:** joint 19th ICMPC and 13th triennial ESCOM (ICMPC-ESCOM 2027), Helsinki and online,
+  16-20 August 2027. Call for papers: https://www.jyu.fi/en/events/icmpc-escom-2027-conference
+* **Portal:** Oxford Abstracts; reference number 654; submission 1604925.
+* **Title:** "What Beat-Locked EEG Can Tell Us About Neural Entrainment".
+* **Submitted:** first complete submission 28 November 2026, 10:49 PM (America/New_York); last amendment, still
+  marked complete, 29 November 2026, 12:09 AM (America/New_York).
+* **Review:** the confirmation emails say completed abstracts will be reviewed, with a decision by mid-January
+  2027, and that accepted abstracts appear in the abstract book.
+* **Call for papers:** asks for original abstracts of at most 250 words. It states no journal dual-submission
+  policy and announces no full-paper or camera-ready deadline (presentation guidelines follow acceptance). Award
+  shortlists may later request an extended abstract.
+* **Submitted abstract text:** [PLACEHOLDER: not yet recorded in the repository; paste the final submitted text]
+* **Author list as submitted:** [PLACEHOLDER: not yet recorded; paste exactly as entered in the portal]
+* **Presentation type (oral / poster) as submitted:** [PLACEHOLDER: not yet recorded]
+
 ## Open items
 
 - [ ] **Rewrite source integration.** The 11-page rewrite of `main.tex` is not in the repository. Apply
@@ -35,6 +52,10 @@ Confirm the 2026 APC in the submission system before paying. Per the guidelines 
       `doi:10.5281/zenodo.XXXXXXX`), `CITATION.cff` and `README.md`.
 - [ ] **Cover-letter signature.** `cover_letter.md` ends with a placeholder; add name, affiliation and contact
       details, and the date.
+- [ ] **Conference abstract (ICMPC-ESCOM 2027, ref. 654).** Fill the three placeholders above. Before submitting
+      to TNSRE, check TNSRE's policy on prior conference abstracts (not checked here) and keep the cover-letter
+      disclosure. Update the disclosure after the mid-January 2027 decision (accepted: cite the abstract book). If an
+      award shortlist requests an extended abstract, check its overlap with the manuscript before sending it.
 - [ ] **Funding line.** The `\thanks` stub carries "This work was supported in part by XXXX."; replace with the
       funding statement (or remove it if there is none).
 
