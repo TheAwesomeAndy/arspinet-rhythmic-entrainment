@@ -28,7 +28,9 @@ import numpy as np
 from scipy.signal import welch, butter, sosfiltfilt, hilbert, fftconvolve
 
 FS = 256.0
-sys.path.insert(0, '/home/user/dissoAdventureExperiments/chapter5Experiments')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'weineck'))
+from paths import REPO, RESERVOIR_DIR  # noqa: E402
+sys.path.insert(0, RESERVOIR_DIR)
 from experiment_zero import LIFReservoir  # noqa: E402
 
 
@@ -156,5 +158,5 @@ if __name__ == '__main__':
     ap.add_argument('--drives', default='sine,evoked,osc'); ap.add_argument('--tempi', default='1.0,1.5,2.0,2.5,3.0,4.0')
     ap.add_argument('--snrs', default='0.05,0.1,0.2,0.4'); ap.add_argument('--n-rep', type=int, default=4)
     ap.add_argument('--seconds', type=float, default=60); ap.add_argument('--seed', type=int, default=0)
-    ap.add_argument('--out', default='/home/user/arspinet-rhythmic-entrainment/calibration/results/synthetic_calibration.json')
+    ap.add_argument('--out', default=f'{REPO}/calibration/results/synthetic_calibration.json')
     run(ap.parse_args())

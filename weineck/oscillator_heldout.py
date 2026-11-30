@@ -23,6 +23,7 @@ import numpy as np
 from scipy.signal import butter, resample_poly
 from scipy.ndimage import median_filter
 from weineck_loader import load_features
+from paths import WEINECK_DATA
 from underfit_check import load_participant_arrays, solve, corr_cols
 from mtrf import lag_matrix
 from tagging import GRID, grid_stats, participant_shuffle_z
@@ -177,7 +178,7 @@ def run_participant(subj, X64, F64, fbeat, fcidx, drive, rng, simulate=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--data', default='/home/user/data_local/weineck2022'); ap.add_argument('--feats', required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument('--data', default=WEINECK_DATA); ap.add_argument('--feats', required=True)
     ap.add_argument('--subjects', required=True); ap.add_argument('--out', required=True); ap.add_argument('--simulate', default=None, choices=[None, 'hopf', 'trf'])
     ap.add_argument('--seed', type=int, default=0); ap.add_argument('--min-trials', type=int, default=40)
     a = ap.parse_args()

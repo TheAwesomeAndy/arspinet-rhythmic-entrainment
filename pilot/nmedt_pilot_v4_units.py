@@ -8,7 +8,9 @@ import sys, os, json, numpy as np
 from scipy.signal import resample_poly
 from nmedt_pilot import load_song, pc1_component, NOMINAL_BPM
 from nmedt_pilot_v3 import refine_beat_freq, tag_z, phase_randomize
-sys.path.insert(0, '/home/user/dissoAdventureExperiments/chapter5Experiments')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'weineck'))
+from paths import RESERVOIR_DIR
+sys.path.insert(0, RESERVOIR_DIR)
 from experiment_zero import LIFReservoir
 mat = sys.argv[1]; song = int(os.path.basename(mat).split('_')[0].replace('song', ''))
 data, fs = load_song(mat); pc1, w = pc1_component(data)

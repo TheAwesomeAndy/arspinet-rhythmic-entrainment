@@ -17,6 +17,14 @@ Part B (--part kernels): for each of the 34 real participants, fit on all one-to
 fronto-central channel mean of the z-scored 32-channel EEG at 64 Hz:
     W_trf (109; lambda 1.0)   evoked kernel          W_osc (841; lambda 10.0)  Hopf-only kernel
 and record the pooled residual spectrum shape used for the noise bank.
+
+Known issue (documented, not fixed; docs/REPRODUCIBILITY.md). noise_shape() raises when a residual trial is shorter
+than 512 samples (8 s at 64 Hz), because the Welch spectra then have unequal lengths. Both committed kernel logs
+(results/identifiability/kernels_part{1,2}.log) end in that error, after the kernels were written. The kernels part
+would write noise_shape_<first subject>.npz, while the stimuli part reads noise_shape.npz (and falls back to 1/f with
+a warning if it is absent; the committed stimuli.log shows no warning). How the noise_shape.npz used for the
+committed cells was produced is not recorded, so the committed noise bank cannot be rebuilt from these two commands.
+The function is left as it ran: a corrected version would generate a different noise bank, which is a new result.
 """
 import argparse, json, os, sys, time
 import numpy as np
@@ -26,8 +34,9 @@ from weineck_loader import load_features, TEMPI
 from underfit_check import load_participant_arrays, solve, SUBJECTS_ALL
 from oscillator_heldout import lagmat, LAG_OSC, LAG_SHORT, LAG_LONG
 import oscillator_bank as ob
+from paths import RESULTS, WEINECK_DATA
 
-FS = 64.0; OUT = '/home/user/arspinet-rhythmic-entrainment/weineck/results/identifiability'
+FS = 64.0; OUT = f'{RESULTS}/identifiability'
 HOPF = ob.HOPF_GRID[0]; LIN = ob.LIN_GRID[2]; LAM_TRF = 1.0; LAM_OSC = 10.0; K_NOISE = 6; PER_TEMPO = 30
 NH = 60 * 14; NS = 4 * 27 + 1; NL = 4 * 65 + 1; NA = NH + NS   # 840, 109, 261, 949 (lag counts from lag_matrix at 64 Hz)
 
@@ -67,7 +76,7 @@ def make_noise(T, fr, shape, rng):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--feats', required=True); ap.add_argument('--part', required=True, choices=['stimuli', 'kernels'])
-    ap.add_argument('--subjects', default=','.join(SUBJECTS_ALL)); ap.add_argument('--data', default='/home/user/data_local/weineck2022'); a = ap.parse_args()
+    ap.add_argument('--subjects', default=','.join(SUBJECTS_ALL)); ap.add_argument('--data', default=WEINECK_DATA); a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True); feats, table = load_features(a.feats); pool = pool_list(table)
     F64 = [feat64(feats, i, j, k) for (i, j, k) in pool]
     t0 = time.time(); H, L = bank_outputs(F64)

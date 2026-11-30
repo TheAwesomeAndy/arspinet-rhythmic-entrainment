@@ -15,7 +15,8 @@ from collections import Counter
 from scipy.signal import butter, sosfiltfilt, resample_poly, welch
 from weineck_loader import (load_features, read_block, trials_from_events, participant_blocks,
                             match_trials, FEAT_FS, TRIM_S, TEMPI)
-sys.path.insert(0, '/home/user/dissoAdventureExperiments/chapter5Experiments')
+from paths import RESERVOIR_DIR, WEINECK_DATA
+sys.path.insert(0, RESERVOIR_DIR)
 from experiment_zero import LIFReservoir
 from tagging import tag_z, PSEUDO
 
@@ -48,7 +49,7 @@ def tempo_known_trials(data_dir, subj, table):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--data', default='/home/user/data_local/weineck2022'); ap.add_argument('--feats', required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument('--data', default=WEINECK_DATA); ap.add_argument('--feats', required=True)
     ap.add_argument('--subjects', default='10,11,12,13,14,16,17,18'); ap.add_argument('--out', default='results/tempo_curve.json')
     a = ap.parse_args()
     feats, table = load_features(a.feats)

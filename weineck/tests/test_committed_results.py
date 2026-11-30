@@ -3,7 +3,7 @@
 
   python3 -m unittest discover -s weineck/tests -v
 
-Added by the 2026-11-26 engineering audit (docs/FINAL_ENGINEERING_AUDIT.md). These tests read only files that are
+Added on 2026-11-26 (verification record: docs/REPRODUCIBILITY.md). These tests read only files that are
 committed to this repository (results JSON, figure_numbers.json, numbers.tex). They need no EEG, no stimulus
 features, no sufficient statistics and no external reservoir, so none of them skips on a fresh clone. They write
 only to a temporary directory.
@@ -18,7 +18,7 @@ What they guard:
   * numbers.tex is exactly what make_numbers.py writes from figure_numbers.json, and a missing JSON path is an error.
 
 A failure here means a committed result, or the code that derives one from another, was changed. It is not a
-licence to regenerate the expected file: see AGENTS.md.
+licence to regenerate the expected file: see CONTRIBUTING.md.
 """
 import contextlib, glob, io, json, os, re, shutil, subprocess, sys, tempfile, unittest, warnings
 for _v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ.setdefault(_v, '1')   # before numpy loads BLAS: unittest discovery imports this file before test_identifiability_procedure.py, whose exact-reproduction test needs single-threaded BLAS
@@ -231,6 +231,34 @@ class ManuscriptNumbers(unittest.TestCase):
         g = load(os.path.join(RES, 'q2_residual_stage2_merged.json'))['group']['resid_N0']; head = load(os.path.join(RES, 'identifiability.json'))['headline']
         self.assertEqual(macro('HTwoDelta'), f"{g['median_delta']:.3f}"); self.assertEqual(macro('HTwoPos'), str(int(round(g['frac_positive'] * 34)))); self.assertEqual(macro('NTwo'), '34')
         self.assertEqual(macro('WA'), f"{head['W_80_percent_power_amplitude_share']:.2f}"); self.assertEqual(macro('WA'), '0.89')
+
+
+class MergeScriptsLeaveTheRecordIntact(unittest.TestCase):
+    """Re-running a merge script must not remove committed content it does not produce. Each script is run in a
+    temporary mirror of the files it reads, never in the repository."""
+
+    def mirror(self, script, files):
+        tmp = tempfile.mkdtemp(prefix='arspinet_merge_'); self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        for rel in ['weineck/paths.py', f'weineck/{script}'] + files:
+            os.makedirs(os.path.dirname(os.path.join(tmp, rel)), exist_ok=True); shutil.copy(os.path.join(ROOT, rel), os.path.join(tmp, rel))
+        env = {k: v for k, v in os.environ.items() if not k.startswith('ARSPINET_')}; env['MPLBACKEND'] = 'Agg'
+        r = subprocess.run([sys.executable, os.path.join(tmp, 'weineck', script)], capture_output=True, text=True, env=env)
+        self.assertEqual(r.returncode, 0, r.stderr); return tmp
+
+    def test_robustness_merge_does_not_write_the_results_document(self):
+        rows = [os.path.relpath(f, ROOT) for f in glob.glob(os.path.join(RES, 'robustness', '*.json')) if '_part' not in f and 'iaaft_' not in os.path.basename(f)]
+        tmp = self.mirror('merge_robustness.py', rows + ['docs/ROBUSTNESS_RESULTS.md'])
+        with open(os.path.join(tmp, 'docs', 'ROBUSTNESS_RESULTS.md'), 'rb') as a, open(os.path.join(ROOT, 'docs', 'ROBUSTNESS_RESULTS.md'), 'rb') as b: self.assertEqual(a.read(), b.read())
+        with open(os.path.join(tmp, 'weineck', 'results', 'robustness_table.json'), 'rb') as a, open(os.path.join(RES, 'robustness_table.json'), 'rb') as b: self.assertEqual(a.read(), b.read())
+        self.assertTrue(os.path.exists(os.path.join(tmp, 'weineck', 'results', 'robustness_table.md')))
+
+    def test_identifiability_merge_keeps_the_addendum_keys(self):
+        try: import matplotlib  # noqa: F401
+        except ImportError: self.skipTest('matplotlib not installed (identifiability_merge.py draws the heat maps)')
+        cells = [os.path.relpath(f, ROOT) for f in glob.glob(os.path.join(IDENT, 'cells', '*.json'))]
+        tmp = self.mirror('identifiability_merge.py', cells + ['weineck/results/identifiability/calibration.json', 'weineck/results/identifiability.json'])
+        with open(os.path.join(tmp, 'weineck', 'results', 'identifiability.json'), 'rb') as a, open(os.path.join(RES, 'identifiability.json'), 'rb') as b: self.assertEqual(a.read(), b.read())
+        self.assertEqual(list(load(os.path.join(RES, 'identifiability.json')))[-2:], ['A3', 'A4'])
 
 
 if __name__ == '__main__':

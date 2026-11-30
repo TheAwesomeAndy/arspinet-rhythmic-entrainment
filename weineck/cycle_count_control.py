@@ -12,7 +12,8 @@ from scipy.signal import butter, sosfiltfilt, resample_poly
 from weineck_loader import load_features, TRIM_S, TEMPI
 from tempo_curve import tempo_known_trials, FC, FS
 from tagging import tag_z
-sys.path.insert(0, '/home/user/dissoAdventureExperiments/chapter5Experiments')
+from paths import RESERVOIR_DIR, WEINECK_DATA
+sys.path.insert(0, RESERVOIR_DIR)
 from experiment_zero import LIFReservoir
 
 
@@ -22,7 +23,7 @@ def pc1(M):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--feats', required=True); ap.add_argument('--subjects', required=True); ap.add_argument('--out', required=True)
-    ap.add_argument('--data', default='/home/user/data_local/weineck2022'); a = ap.parse_args()
+    ap.add_argument('--data', default=WEINECK_DATA); a = ap.parse_args()
     feats, table = load_features(a.feats); sos = butter(4, [0.5, 30.0], btype='band', fs=1000.0, output='sos'); res = LIFReservoir(seed=42)
     out = {}
     for subj in a.subjects.split(','):

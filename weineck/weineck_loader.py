@@ -18,6 +18,7 @@ import glob, os, re
 import numpy as np
 import scipy.io
 import mne
+from paths import WEINECK_DATA
 
 TEMPI = np.arange(1.0, 4.01, 0.25)
 FEAT_FS = 128.0
@@ -131,7 +132,7 @@ def load_participant(data_dir, subj, feat_path, eeg_fs_out=256.0, tol_s=0.02, tr
 if __name__ == '__main__':
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument('--data', default='/home/user/data_local/weineck2022')
+    ap.add_argument('--data', default=WEINECK_DATA)
     ap.add_argument('--feats', required=True)
     ap.add_argument('--subj', default='10'); ap.add_argument('--trim-side', default='start')
     a = ap.parse_args()

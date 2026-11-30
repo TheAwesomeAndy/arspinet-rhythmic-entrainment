@@ -15,8 +15,9 @@ unit-PC1, R), against a stimulus-label shuffle null. In parallel, oscillator ban
 alone at held-out tempi under the committed rule, and the rule's sensitivity is mapped in simulation. (b) One trial,
 participant 10, tempo 2.00 Hz,
 6 s: beat feature, FC EEG, TRF prediction (lambda 1 for illustration; the analysis uses nested lambda), residual, and the
-reservoir's unit-PC1 driven by the residual. Traces are z-scored for display and computed from the raw data at
-build time; they are not stored in the repository. [`figure_numbers.json: fig1`]
+reservoir's unit-PC1 driven by the residual. Traces are z-scored for display. They were computed once from the raw
+data and are stored as weineck/results/fig1_traces.npz (one 15 s trial), the only signal excerpt in the repository.
+[`figure_numbers.json: fig1`]
 
 **Fig. 2. Confirmatory stage 2 (34 participants, pre-registered).** (a) Beat-locking effect delta per participant on the
 drive (EEG) and on the TRF residual; lines join participants; diamonds, median with 95 % bootstrap CI. Residual median

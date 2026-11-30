@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Merge robustness rows into one table and apply the committed rule verbatim (docs/ROBUSTNESS_PLAN.md).
-Writes weineck/results/robustness_table.json and docs/ROBUSTNESS_RESULTS.md."""
+Writes weineck/results/robustness_table.json and the generated table weineck/results/robustness_table.md.
+docs/ROBUSTNESS_RESULTS.md is not written: it holds this table together with hand-written sections (the audit of
+which rows can move, row annotations, the IAAFT decomposition) that this script does not produce."""
 import glob, json, os, sys
 import numpy as np
 from scipy.stats import wilcoxon, ttest_1samp
+from paths import RESULTS
 
-R = '/home/user/arspinet-rhythmic-entrainment/weineck/results/robustness'
+R = f'{RESULTS}/robustness'
 ORDER = ['baseline', 'seed7', 'seed99', 'rho0', 'rho0.3', 'rho1.2', 'beta0.01', 'beta0.004', 'trf_flux', 'trf_long', 'iaaft']
 BOUND = 0.10
 
@@ -48,6 +51,6 @@ for row in ORDER:
     md.append(f"| {row} | {J['tau_ms']:.0f} | {rows[row]['heldout_r']:+.3f} | {np.median(d):+.3f} | {int((z>0).sum())} / {n} | {pH2:.4f} | {'pass' if t1 else 'FAIL'} ({np.median(dH1):+.3f}) | {'pass' if t3 else 'FAIL'} ({np.median(dH3):+.3f}) | {np.median(dRs):+.3f} | {'yes' if ok else 'NO'} |")
 md += ["", f"**H2 robust (rule): {'YES' if h2_ok else 'NO'}.**  **H1/H3 equivalence robust (rule): {'YES' if eq_ok else 'NO'}.**", "",
        ("Rows that flipped: " + "; ".join(flips)) if flips else "No row flipped.", ""]
-open('/home/user/arspinet-rhythmic-entrainment/docs/ROBUSTNESS_RESULTS.md', 'w').write("\n".join(md) + "\n")
-json.dump({'rows': rows, 'H2_robust': bool(h2_ok), 'equivalence_robust': bool(eq_ok), 'flips': flips}, open('/home/user/arspinet-rhythmic-entrainment/weineck/results/robustness_table.json', 'w'), indent=1)
+open(f'{RESULTS}/robustness_table.md', 'w').write("\n".join(md) + "\n")
+json.dump({'rows': rows, 'H2_robust': bool(h2_ok), 'equivalence_robust': bool(eq_ok), 'flips': flips}, open(f'{RESULTS}/robustness_table.json', 'w'), indent=1)
 print("\n".join(md))

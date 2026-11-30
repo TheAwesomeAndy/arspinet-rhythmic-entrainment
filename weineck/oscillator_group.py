@@ -10,6 +10,7 @@ import argparse, json, time
 import numpy as np
 from scipy.signal import butter
 from weineck_loader import load_features
+from paths import WEINECK_DATA
 from underfit_check import load_participant_arrays, solve, corr_cols, SUBJECTS_ALL
 from tagging import GRID
 import oscillator_bank as ob
@@ -19,7 +20,7 @@ MODELS = {'d_short': None, 'd_long': None, 'hopf': 'hopf', 'lin': 'lin', 'aug': 
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--feats', required=True); ap.add_argument('--data', default='/home/user/data_local/weineck2022')
+    ap = argparse.ArgumentParser(); ap.add_argument('--feats', required=True); ap.add_argument('--data', default=WEINECK_DATA)
     ap.add_argument('--hopf-cfg', type=int, default=1); ap.add_argument('--lin-cfg', type=int, default=0); ap.add_argument('--out', default='results/oscillator_group_loto.json')
     a = ap.parse_args(); feats, table = load_features(a.feats); sos = butter(4, [0.5, 30.0], btype='band', fs=1000.0, output='sos')
     params = {'hopf': ob.HOPF_GRID[a.hopf_cfg], 'lin': ob.LIN_GRID[a.lin_cfg]}

@@ -23,8 +23,9 @@ tempi from {0.1, 1, 10, 100, 1000}, as in oscillator_heldout.loto.
 import argparse, json, os, sys, time, glob, itertools
 import numpy as np
 from scipy.stats import wilcoxon
+from paths import RESULTS
 
-OUT = '/home/user/arspinet-rhythmic-entrainment/weineck/results/identifiability'
+OUT = f'{RESULTS}/identifiability'
 NH = 60 * 14; NS = 4 * 27 + 1; NL = 4 * 65 + 1; NA = NH + NS   # 840, 109, 261, 949: block sizes, must match identifiability_precompute.py
 LAM = {'s': 1.0, 'l': 1.0, 'a': 10.0, 'al': 1.0}; P = {'s': NS, 'l': NL, 'a': NA, 'al': NA}
 LAMS = (0.1, 1.0, 10.0, 100.0, 1000.0)

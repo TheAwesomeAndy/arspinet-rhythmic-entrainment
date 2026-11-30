@@ -8,8 +8,9 @@ Adds key 'A4' to weineck/results/identifiability.json.
 import json, glob, re, os
 import numpy as np
 from scipy.stats import beta as betad
+from paths import RESULTS
 
-D = '/home/user/arspinet-rhythmic-entrainment/weineck/results/identifiability'
+D = f'{RESULTS}/identifiability'
 
 
 def cp(k, n, a=0.05):

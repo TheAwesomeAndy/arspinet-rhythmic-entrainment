@@ -8,3 +8,8 @@ data/
 *.mp3
 *.flac
 __pycache__/
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/

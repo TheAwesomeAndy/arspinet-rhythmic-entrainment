@@ -2,8 +2,11 @@
 """TNSRE figure set (Figs 1-7). Every plotted number is read from weineck/results/*.json; numbers derived here
 (bootstrap intervals, per-participant means, t intervals) are written to docs/figures/tnsre/figure_numbers.json and
 the captions in docs/FIGURES.md are generated from that file, so every caption number traces to a JSON key.
-Fig 1b (example traces) is the one exception: it is computed from the raw Weineck 2022 EEG when present
-(/home/user/data_local/weineck2022) and is left as a labelled placeholder otherwise; no trace is written to the repo.
+Fig 1b (example traces) is the one exception: it is read from weineck/results/fig1_traces.npz (one 15 s trial of
+participant 10, committed). If that file is absent, or with --rebuild-traces, the traces are recomputed from the raw
+Weineck 2022 EEG (paths.WEINECK_DATA), the stimulus feature file (environment variable ARSPINET_WEINECK_FEATS, or
+<data dir>/weineck_features/SourceData__Figure1_SourceData1.mat) and the external reservoir, and saved to that file;
+without those inputs the panel is left as a labelled placeholder.
 Output: docs/figures/tnsre/fig{1..7}_*.pdf (vector) and .png (300 dpi).
 """
 import json, os, sys, glob
@@ -61,10 +64,10 @@ def example_traces():
     file is absent, computed once from the raw data and saved there (--rebuild-traces forces recomputation)."""
     if os.path.exists(TRACES) and '--rebuild-traces' not in sys.argv:
         z = np.load(TRACES); return {k: (float(z[k]) if z[k].ndim == 0 else z[k]) for k in z.files}
-    data = '/home/user/data_local/weineck2022'
-    feats_mat = glob.glob('/tmp/claude-0/*/c557f3fa-*/scratchpad/weineck/small/SourceData__Figure1_SourceData1.mat') + glob.glob(f'{ROOT}/../data_local/weineck_features/SourceData__Figure1_SourceData1.mat')
+    sys.path.insert(0, f'{ROOT}/weineck'); from paths import WEINECK_DATA as data, DATA_DIR, RESERVOIR_DIR
+    feats_mat = [f for f in [os.environ.get('ARSPINET_WEINECK_FEATS')] if f and os.path.exists(f)] + glob.glob(f'{DATA_DIR}/weineck_features/SourceData__Figure1_SourceData1.mat')
     if not (os.path.isdir(data) and feats_mat): return None
-    sys.path.insert(0, f'{ROOT}/weineck'); sys.path.insert(0, '/home/user/dissoAdventureExperiments/chapter5Experiments')
+    sys.path.insert(0, RESERVOIR_DIR)
     from scipy.signal import butter, resample_poly
     from weineck_loader import load_features
     from underfit_check import load_participant_arrays, solve
@@ -381,8 +384,9 @@ unit-PC1, R), against a stimulus-label shuffle null. In parallel, oscillator ban
 alone at held-out tempi under the committed rule, and the rule's sensitivity is mapped in simulation. (b) One trial,
 participant {n['fig1'].get('example_participant', '-')}, tempo {n['fig1'].get('example_tempo_hz', float('nan')):.2f} Hz,
 6 s: beat feature, FC EEG, TRF prediction (lambda 1 for illustration; the analysis uses nested lambda), residual, and the
-reservoir's unit-PC1 driven by the residual. Traces are z-scored for display and computed from the raw data at
-build time; they are not stored in the repository. [{k('figure_numbers.json: fig1')}]
+reservoir's unit-PC1 driven by the residual. Traces are z-scored for display. They were computed once from the raw
+data and are stored as weineck/results/fig1_traces.npz (one 15 s trial), the only signal excerpt in the repository.
+[{k('figure_numbers.json: fig1')}]
 
 **Fig. 2. Confirmatory stage 2 (34 participants, pre-registered).** (a) Beat-locking effect delta per participant on the
 drive (EEG) and on the TRF residual; lines join participants; diamonds, median with 95 % bootstrap CI. Residual median

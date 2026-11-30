@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NMED-T week-1 feasibility pilot (audio-free).
+"""NMED-T feasibility pilot (audio-free).
 
 What this checks, per song file:
   1. Loads the cleaned NMED-T file (125 ch x T x 20 participants, 125 Hz).
@@ -20,6 +20,8 @@ import numpy as np
 import h5py
 from scipy.signal import resample_poly, welch
 from scipy.io import loadmat
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'weineck'))
+from paths import RESERVOIR_DIR
 
 NOMINAL_BPM = {21: 55.97, 22: 69.44, 23: 74.26, 24: 82.42, 25: 91.46,
                26: 96.15, 27: 108.70, 28: 120.00, 29: 128.21, 30: 150.00}
@@ -78,12 +80,12 @@ def tort_mi(phase, rate, n_bins=6):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('mat'); ap.add_argument('--repo', default='/home/user/dissoAdventureExperiments')
+    ap.add_argument('mat'); ap.add_argument('--repo', default=None, help='checkout that holds chapter5Experiments/experiment_zero.py; default: paths.RESERVOIR_DIR')
     ap.add_argument('--seconds', type=float, default=60); ap.add_argument('--start', type=float, default=15)
     ap.add_argument('--n-null', type=int, default=200); ap.add_argument('--seed', type=int, default=42)
     ap.add_argument('--out', default=None)
     a = ap.parse_args()
-    sys.path.insert(0, os.path.join(a.repo, 'chapter5Experiments'))
+    sys.path.insert(0, os.path.join(a.repo, 'chapter5Experiments') if a.repo else RESERVOIR_DIR)
     from experiment_zero import LIFReservoir
 
     song = int(os.path.basename(a.mat).split('_')[0].replace('song', ''))

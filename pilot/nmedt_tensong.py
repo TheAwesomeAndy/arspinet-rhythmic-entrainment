@@ -13,7 +13,9 @@ from scipy.signal import resample_poly
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nmedt_pilot import load_song, pc1_component, NOMINAL_BPM
 from nmedt_pilot_v3 import refine_beat_freq, tag_z
-sys.path.insert(0, '/home/user/dissoAdventureExperiments/chapter5Experiments')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'weineck'))
+from paths import RESERVOIR_DIR, NMEDT_DATA
+sys.path.insert(0, RESERVOIR_DIR)
 from experiment_zero import LIFReservoir
 
 KS = (1, 2, 4, 8)
@@ -27,7 +29,7 @@ def unit_readouts(S, f):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--data', default='/home/user/data_local/nmedt'); ap.add_argument('--out', default='results/nmedt_tensong.json')
+    ap.add_argument('--data', default=NMEDT_DATA); ap.add_argument('--out', default='results/nmedt_tensong.json')
     ap.add_argument('--participants', type=int, default=20)
     a = ap.parse_args()
     res = LIFReservoir(seed=42)

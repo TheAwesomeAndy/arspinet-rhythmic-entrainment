@@ -8,10 +8,11 @@ import json, glob, os, sys
 import numpy as np
 from scipy.stats import beta as betad
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+from paths import RESULTS, DOCS
 sys.argv = sys.argv[:1]
 from identifiability_sim import Store
 
-D = '/home/user/arspinet-rhythmic-entrainment/weineck/results/identifiability'; FIG = '/home/user/arspinet-rhythmic-entrainment/docs/figures'
+D = f'{RESULTS}/identifiability'; FIG = f'{DOCS}/figures'
 OP = (0.04, 40, 12)
 
 
