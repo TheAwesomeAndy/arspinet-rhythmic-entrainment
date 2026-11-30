@@ -113,6 +113,13 @@ comparisons are paired on the same trials and noise. Code: `weineck/identifiabil
 `weineck/results/identifiability.json`, key `A3`. Checks: World A reproduces the committed cells to
 1e-10; World B and World C at w = 0 are bit-identical to World A at w = 0.
 
+> **Correction (note added 2026-11-30).** Both tolerances are slightly tighter than the committed files support.
+> World A cells that were re-run after the simulator was generalised differ from the first-committed cells by up
+> to 2.1e-10 (audit of 2026-11-26). At w = 0 and the operating point, the committed World B and World C cells
+> are identical to each other and differ from the committed World A cell by 1.4e-10 in the stored per-dataset
+> values. Every per-dataset decision is identical in all of these comparisons. The original sentence is left as
+> written.
+
 ### Decision (rule applied verbatim)
 
 **W80 > 0.8 in World B, World C and the nested-lambda check: the 0.89 headline stands as a property of

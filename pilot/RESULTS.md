@@ -1,4 +1,4 @@
-# NMED-T week-1 feasibility pilot: results (2026-11-08)
+# NMED-T feasibility pilot: results (2026-11-08)
 
 Scope: go/no-go checks only. Nothing here is a confirmatory result. Three cleaned
 NMED-T song files (songs 21, 28, 30; 56, 120, 150 BPM; 20 participants each,

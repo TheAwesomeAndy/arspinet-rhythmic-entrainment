@@ -1,10 +1,14 @@
-# Pending manuscript edits for the TNSRE submission pass (2026-11-16)
+# Staged revisions to the manuscript text (2026-11-16)
 
-The 11-page rewrite of `main.tex` is not in this repository yet (origin/main still holds the 6-page skeleton), so
-the text edits of the submission pass are staged here, ready to apply. Everything that does not depend on the
-rewrite's text is already committed: the macros (`\NumTierBVar`, `\NumTierBVarPct`, `\NumGainLo`, `\NumGainHi`,
-`\NumNmedtSongs`, `\NumNmedtDiff`), the Proposition 2 references, FRAMING, the identifiability entry point and its
-regression test, CITATION.cff, the cover letter and `new_refs_to_verify.md`. Delete this file once applied.
+The manuscript source in this folder (`main.tex`) is a six-page draft. A longer revision of the text exists
+outside the repository. The passages below were written for that revision and are kept here because they carry
+statements, and macros, that the six-page draft does not: the separated simulation claims in the abstract, the
+NMED-T sentence, the bound on structure a Hopf bank can express, the variance-share definition, Propositions 1
+and 2 as they are framed, the description of the identifiability procedure, and the ethics statement of the
+original study. Everything that does not depend on the revised text is already in the repository: the macros
+(`\NumTierBVar`, `\NumTierBVarPct`, `\NumGainLo`, `\NumGainHi`, `\NumNmedtSongs`, `\NumNmedtDiff`), the
+references for Proposition 2, `docs/FRAMING.md`, and the identifiability entry point with its regression test.
+`docs/TRACEABILITY.md`, section 6, maps these passages to their sources.
 
 Every number below is a macro from `numbers.tex`.
 
@@ -143,27 +147,15 @@ compliance with the Declaration of Helsinki, and all participants gave written i
 \cite{weineck2022neural}.
 ```
 
-("written" is not in their text; drop it if you want the sentence to stay strictly within what they state.)
-
-## E9. Draft markers
-
-Replace the `\thanks` text with:
-
-```latex
-\thanks{Manuscript received XXXX XX, 2026.% TODO: submission date
- This work was supported in part by XXXX.% TODO: funding
-}
-```
-
-The visible text then follows the IEEE template's "XXXX" placeholder style, and the TODOs sit in LaTeX comments, so
-none is visible in the PDF. Remove "(draft)" from `\markboth`. Leave the affiliation, email and acknowledgments
-as they are. The full list of removed markers is in the pass summary once applied to the rewrite.
+(The word "written" is not in the source text. Omit it to stay strictly within what the source states.)
 
 ## E10. Code availability
 
 ```latex
-Code, aggregate results, the pre-registration and every analysis plan:
-\url{https://github.com/TheAwesomeAndy/arspinet-rhythmic-entrainment}, release \texttt{v1.0-tnsre-submission},
-archived at Zenodo, doi:10.5281/zenodo.XXXXXXX. Every number in this manuscript is generated from the results files
-by \texttt{make\_numbers.py}.
+Code, derived results, the frozen analysis plan and every later plan:
+\url{https://github.com/TheAwesomeAndy/arspinet-rhythmic-entrainment}. Every number in this manuscript is
+generated from the results files by \texttt{make\_numbers.py}.
 ```
+
+The release tag and the archive DOI that this statement should name do not exist yet. Add them to the statement
+once the release has been made.

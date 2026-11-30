@@ -40,6 +40,13 @@ Held-out fronto-central r: within-participant 0.036, pooled 0.038, linear-world 
 | C: linear-world drive | +0.124 | 0.76 | 1e-4 |
 | **C: linear-world residual** | **+0.039** | **0.65** | **0.087** |
 
+> **Note (added 2026-11-30).** The label "(= stage 2)" holds for the group median (0.228) and for the count of
+> positive participants (31 of 34), not for every participant. This check scores the residual at its own
+> length, while the stage-2 script first truncates the residual and the 256 Hz drive to their common length
+> (they differ by up to 4 samples). Per-participant values agree to rounding in 18 of 34 participants and
+> differ by up to 0.024 in the others (`weineck/results/residual_discrepancy_check.json`; `docs/FIGURES.md`,
+> Fig. 3). The table is left as written.
+
 Prediction delta / drive delta: median 2.08 (the prediction is nearly pure beat-locked
 signal, so its standardized effect exceeds the drive's). Paired real residual > linear-world
 residual: p < 1e-4.

@@ -7,6 +7,12 @@ on thread oversubscription; the refactor reproduces stage-1 output to 1e-14, see
 Outputs: `weineck/results/q2_residual_stage2_{chunk1,chunk2,chunk3,merged}.json`,
 `tempo_curve_stage2.{json,log}`.
 
+> **Correction (note added 2026-11-30).** The tolerance "1e-14" stated above is tighter than the committed files
+> support. Comparing the stage-1 file with the stage-2 chunks for the seven participants whose data did not
+> change between the stages gives a maximum difference of 1.3e-11 on the stored per-trial statistics and
+> 3.4e-13 on the participant scores, with identical lambda choices in every trial. No verdict is affected. The
+> original sentence is left as written.
+
 Data: all 34 participants of Weineck, Wen & Henry (2022); one-to-one trials 75-110 per
 participant (subj 18 now 89 with its fourth block, fetched for completeness); no participant
 below the 40-trial minimum; no exclusions. Held-out TRF prediction r at fronto-central

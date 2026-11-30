@@ -7,7 +7,8 @@ slow music and depends on familiarity and beat salience" (eLife 2022). Licence: 
 (34 participants x 4 blocks, participant 1 has 3) = 13.9 GB; `SourceData/` 0.2 GB;
 `SourceCode/` Matlab figure scripts and the stimulation script.
 
-Raw data are kept in `/home/user/data_local/weineck2022/` and never committed.
+Raw data are not redistributed in this repository. Scripts read them from `$ARSPINET_DATA_DIR/weineck2022/`
+(`paths.py`; default: a directory `data_local/` next to the repository checkout).
 
 ## Facts established from the files (not from the paper)
 
@@ -67,8 +68,14 @@ peak z +5.1 at 70 ms, +4.2 at 200 ms; beat onsets -4.1 at 100 ms, +2.0/+2.3 at 1
 mean r over channels +0.020 (subj10) / +0.021 (subj11), best channel FC2 r = 0.043 /
 0.043 with 70 % of trials positive; end-trim alternative 0.003-0.006 / 0.001.
 
-## Files
+## Files behind these notes
 
 `weineck_loader.py` (features, markers, matching, loading at 256 Hz), `mtrf.py` (ridge
-TRF, LOO), `align_scan.py`, `trf_align_check.py`, `verify_mapping.py` (superseded by the
-two above), `results/` (aggregate JSON only).
+TRF, LOO), `align_scan.py`, `trf_align_check.py`, `resolve_trials.py`, `tempo_tiebreak_selftest.py`,
+`verify_mapping.py` (superseded by the alignment checks), `paths.py` (data and reservoir locations).
+The analysis scripts in this folder are listed by evidence layer in `../CONTRIBUTING.md`, section 1, and
+by manuscript statement in `../docs/TRACEABILITY.md`.
+
+`results/` holds derived statistics only: per-trial statistic tables, participant scores, fitted
+kernels, simulated cells and run logs. No raw signal is stored, with one exception, the 15 s example
+trial `results/fig1_traces.npz` used for Fig. 1b.
