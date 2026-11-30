@@ -1,0 +1,28 @@
+# Rhythm preservation under generative audio editing: Python dependencies (Python 3.13).
+# Pinned versions are the ones recorded in EXPERIMENT_PLAN.md section 1 and RESULTS.md section 1.4.
+# Unpinned packages have no recorded version.
+
+# --- unit tests, synthetic validations, metrics, rectified-flow model ---
+numpy==2.5.5
+scipy==1.18.1
+mir_eval==0.8.2
+torch==2.7.1          # the original runs used the CPU build (2.7.1+cpu):
+                      #   pip install torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+torchaudio==2.7.1
+
+# --- figures ---
+matplotlib
+
+# --- Stable Audio 3 / SAME-S path (build_latents.py, train_rf.py, eval_rf.py, smoke_cpu_timing.py) ---
+transformers==5.24.1
+pytorch_lightning==2.5.5
+einops
+einops-exts
+safetensors
+tqdm
+huggingface-hub
+soundfile
+# The official package is installed separately, without its own dependency pins, at the audited commit:
+#   pip install --no-deps git+https://github.com/Stability-AI/stable-audio-3@4007b6f2987bcb760626c2b4ae3e3541753984e9
+# Model weights are not installed by pip. They are published by Stability AI under the Stability AI
+# Community License (stabilityai/stable-audio-3-small-music-base) and located through RPA_MODEL_DIR.

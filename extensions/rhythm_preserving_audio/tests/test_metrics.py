@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Unit tests for the stimuli and the scientific metrics (numpy/scipy only; no model needed).
 
-  /home/user/.venvs/rpa/bin/python -m unittest discover -s extensions/rhythm_preserving_audio/tests -v
+  python -m unittest discover -s extensions/rhythm_preserving_audio/tests -v      (from the repository root)
 """
 import os, sys, unittest
 import numpy as np
