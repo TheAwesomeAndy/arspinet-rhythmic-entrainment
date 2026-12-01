@@ -9,8 +9,8 @@ it, and its reproduction status. Reproduction levels are defined in
 | Item | State |
 |---|---|
 | Manuscript source in the repository | `docs/manuscript/main.tex`, a six-page draft dated 2026-11-12, with `main.pdf` built from it. No macro used by `main.tex` has changed value since that build (checked against `numbers.tex` at commit `4ddf1e0`) |
-| Later revision | A longer revision exists outside the repository. The passages staged for it are in `docs/manuscript/staged_revisions.md`. Statements that occur only in that revision (Propositions 1 and 2, the NMED-T sentence, the ethics statement) are mapped in section 6 from the staged text |
-| Published version | none recorded in this repository as of 2026-11-30. Section names and figure numbers below follow the draft and must be re-checked against the published article |
+| Submitted text | The submitted manuscript is not in the repository. The passages staged for it are in `docs/manuscript/staged_revisions.md`. Statements that occur only in that revision (Propositions 1 and 2, the NMED-T sentence, the ethics statement) are mapped in section 6 from the staged text |
+| Article | Andrew A. Lane, "Beat-Locked EEG Measures Stimulus-Locked Processing: Calibrated Bounds on Detecting Neural Entrainment", under review (status of 2026-12-01). The six-page draft carries an earlier working title. Section names and figure numbers below follow the draft and must be re-checked against the published article |
 
 Correspondence marked **verified** was checked by following the chain from the manuscript macro to the results
 file in the current tree. Correspondence marked **inferred** follows from the documents but was not traced

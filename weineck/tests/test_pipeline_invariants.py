@@ -333,3 +333,37 @@ class Paths(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
+
+
+class NoiseShape(unittest.TestCase):
+    """The pooled residual noise shape of the identifiability precompute step (synthetic residuals)."""
+
+    @classmethod
+    def setUpClass(cls):
+        import identifiability_precompute as pc
+        cls.pc = pc; rng = np.random.RandomState(3)
+        cls.long = [rng.randn(n) for n in (600, 900, 1500, 2000)]; cls.short = [rng.randn(n) for n in (300, 467)]
+
+    def reference(self, trials):
+        """the formula as written before the correction, applied to trials that all have 512 samples or more"""
+        from scipy.signal import welch
+        from scipy.ndimage import median_filter
+        acc = [np.log(welch(r, fs=64.0, nperseg=512, noverlap=256)[1] + 1e-30) for r in trials]
+        m = median_filter(np.exp(np.mean(acc, 0)), size=9, mode='nearest'); return np.sqrt(m / m.mean())
+
+    def test_unchanged_when_every_trial_is_long_enough(self):
+        fr, shape = self.pc.noise_shape(self.long)
+        np.testing.assert_array_equal(shape, self.reference(self.long)); self.assertEqual(len(fr), 257); self.assertEqual(fr[-1], 32.0)
+
+    def test_short_trials_are_left_out_instead_of_failing(self):
+        _, shape = self.pc.noise_shape(self.long + self.short)
+        np.testing.assert_array_equal(shape, self.reference(self.long))
+        self.assertEqual(self.pc.noise_logspectrum(self.long + self.short)[2], len(self.long))
+
+    def test_parts_combine_to_the_pooled_shape(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            for name, trials in (('a', self.long[:1] + self.short), ('b', self.long[1:])):
+                fr, logmean, n = self.pc.noise_logspectrum(trials); np.savez(os.path.join(d, f'noise_shape_{name}.npz'), fr=fr, logmean=logmean, n=n)
+            _, shape, n = self.pc.combine_noise_parts([os.path.join(d, f'noise_shape_{x}.npz') for x in 'ab'])
+        np.testing.assert_allclose(shape, self.reference(self.long), rtol=1e-12); self.assertEqual(n, len(self.long))

@@ -1,22 +1,26 @@
 cff-version: 1.2.0
 message: >-
-  If you use this code, the derived results or the identifiability procedure, please cite the software as
-  below and name the commit used. No release has been tagged yet. When the associated article is published,
-  its reference will be added here as the preferred citation.
+  If you use this code, its derived results or the identifiability procedure, please cite the article
+  below and name the commit of this repository that you used.
 title: >-
   ARSPI-Net rhythmic entrainment: a pre-specified test of residual beat-locking and an identifiability
   procedure for encoding-model tests of entrainment
 type: software
 authors:
   - family-names: Lane
-    given-names: Andrew
+    given-names: Andrew A.
 repository-code: "https://github.com/TheAwesomeAndy/arspinet-rhythmic-entrainment"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
 abstract: >-
-  Computational record of a study of beat-locked EEG during music listening: a two-stage test, specified
-  before the group analyses, of whether the residual of a cross-validated linear encoding model keeps
-  beat-locked power; an equivalence test of a fixed spiking reservoir against its linear input; and a simulated
-  identifiability map of oscillator-versus-evoked encoding-model comparisons at held-out tempi. Contains the
-  analysis plans, code, derived results and the scripts that generate the manuscript's figures and numbers.
+  Computational companion of the article "Beat-Locked EEG Measures Stimulus-Locked Processing: Calibrated
+  Bounds on Detecting Neural Entrainment": a two-stage test, specified before the group analyses, of whether
+  the residual of a cross-validated linear encoding model keeps beat-locked power; an equivalence test of a
+  fixed spiking reservoir against its linear input; and a simulated identifiability map of
+  oscillator-versus-evoked encoding-model comparisons at held-out tempi. Contains the analysis plans, code,
+  derived results and the scripts that generate the article's figures and numbers. Code under Apache-2.0;
+  documentation, figures and derived results under CC-BY-4.0.
 keywords:
   - EEG
   - neural entrainment
@@ -26,6 +30,15 @@ keywords:
   - spiking reservoir
   - reservoir computing
   - pre-specified analysis
+preferred-citation:
+  type: article
+  title: >-
+    Beat-Locked EEG Measures Stimulus-Locked Processing: Calibrated Bounds on Detecting Neural
+    Entrainment
+  authors:
+    - family-names: Lane
+      given-names: Andrew A.
+  status: submitted
 references:
   - type: conference-paper
     title: "Towards ARSPI-NET: Advancing EEG Feature Extraction with Neuromorphic Algorithms"

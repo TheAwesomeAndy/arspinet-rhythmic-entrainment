@@ -215,9 +215,9 @@ kernels, real stimulus features and a bank of noise realisations with the pooled
 TRF residuals. The simulator works from precomputed sufficient statistics. One input to those statistics has
 no recorded origin.
 
-**The defect.** `identifiability_precompute.py --part kernels` fits the kernels, writes them, and then calls
-`noise_shape()`, which stacks Welch spectra with `nperseg = 512`. A residual trial shorter than 512 samples
-(8 s at 64 Hz) yields a shorter spectrum, and the stack fails. Both committed kernel logs
+**The defect.** As the committed runs used it, `identifiability_precompute.py --part kernels` fitted the
+kernels, wrote them, and then called `noise_shape()`, which stacked Welch spectra with `nperseg = 512`. A residual trial shorter than 512 samples
+(8 s at 64 Hz) yields a shorter spectrum, and the stack failed. Both committed kernel logs
 (`results/identifiability/kernels_part{1,2}.log`) end in that exception, after the kernels were saved. Had the
 step succeeded, it would have written `noise_shape_<first subject>.npz`. The stimuli part reads
 `noise_shape.npz` and otherwise falls back to a 1/f shape with a printed warning. The committed `stimuli.log`
@@ -231,7 +231,7 @@ repository (`*.npz` is ignored).
 |---|---|---|---|
 | Fitted kernels `kernels_*.json` (34 participants) | yes | yes in principle (deterministic ridge fits). Not yet re-run | Recorded |
 | Bank standardisation, Gram matrices `A_*.npy`, `C_*.npy` | no | yes in principle (deterministic functions of the feature file) | Recorded |
-| Pooled residual noise shape `noise_shape.npz` | no | **no**: the documented command fails, and the procedure that produced the file used is unknown | Not reproducible at present |
+| Pooled residual noise shape `noise_shape.npz` | no | **no**: the procedure that produced the file used is unknown. Since 2026-12-01 the documented commands build a noise shape by a defined procedure, but not that file | Not reproducible at present |
 | Noise bank inside `stimuli_meta.npz` (`Bn_*`, `nsum`, `nsq`) | no | **no**: depends on the noise shape | Not reproducible at present |
 | Noise scale `calibration.json` (gamma per target r) | yes | no (calibrated on the noise bank). The committed values are usable as they are | Consistent |
 | The 141 simulated cells, `cells*/` | yes, with per-dataset values | **not bit for bit**. A rebuilt noise bank is a different random bank. Statistical agreement within the binomial uncertainty of each cell is expected but untested | Consistent |
@@ -255,10 +255,21 @@ repository (`*.npz` is ignored).
   needs the original statistics. It has only ever run on the machine that produced them and is skipped
   elsewhere.
 
-**Two routes would close the gap.** Recover the original `noise_shape.npz` and record how it was made. Or
-correct `noise_shape()` and the file name, regenerate the statistics and the cells, and report any change to
-the map as a dated addendum to `docs/IDENTIFIABILITY_PLAN.md`. The second route changes results and would be a
-new analysis. The function is left as it ran.
+**Correction of the procedure (2026-12-01).** The identifiability procedure is offered as a tool for other
+studies, so its documented commands have to run. They now do. `noise_shape()` leaves out residual trials
+shorter than 512 samples instead of failing. Each kernels run writes its mean log spectrum with its trial count
+(`noise_shape_<first subject>.npz`), and the stimuli part combines those files into `noise_shape.npz` when that
+file does not exist. For trials of 512 samples or more the computation is the one in the original code, which
+the tests check. The kernel fits are unchanged. A noise bank built this way is defined and reproducible. It is
+not the bank behind the committed cells, so a map computed from it is a new map.
+
+**What was not done, and why.** The committed cells were not regenerated with the corrected procedure. That
+would be a new analysis: it needs the public raw data (not reachable from the environment used for this
+revision) and about 30 CPU-hours, and its results would differ from the numbers in the article under review.
+If it is done, it should follow the repository's convention for new analyses: a dated addendum to
+`docs/IDENTIFIABILITY_PLAN.md` committed before the cells are run, stating that W80 at the operating point is
+compared with the committed 0.89 and that any difference is reported. Recovering the original
+`noise_shape.npz`, if a copy exists outside the repository, would close the gap without a new analysis.
 
 ## 8. Tests
 

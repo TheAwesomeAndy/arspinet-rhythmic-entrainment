@@ -18,15 +18,17 @@ fronto-central channel mean of the z-scored 32-channel EEG at 64 Hz:
     W_trf (109; lambda 1.0)   evoked kernel          W_osc (841; lambda 10.0)  Hopf-only kernel
 and record the pooled residual spectrum shape used for the noise bank.
 
-Known issue (documented, not fixed; docs/REPRODUCIBILITY.md). noise_shape() raises when a residual trial is shorter
-than 512 samples (8 s at 64 Hz), because the Welch spectra then have unequal lengths. Both committed kernel logs
-(results/identifiability/kernels_part{1,2}.log) end in that error, after the kernels were written. The kernels part
-would write noise_shape_<first subject>.npz, while the stimuli part reads noise_shape.npz (and falls back to 1/f with
-a warning if it is absent; the committed stimuli.log shows no warning). How the noise_shape.npz used for the
-committed cells was produced is not recorded, so the committed noise bank cannot be rebuilt from these two commands.
-The function is left as it ran: a corrected version would generate a different noise bank, which is a new result.
+Noise shape (corrected 2026-12-01; docs/REPRODUCIBILITY.md, section 7). As the committed runs used it, noise_shape()
+raised when a residual trial was shorter than 512 samples (8 s at 64 Hz), because the Welch spectra then have unequal
+lengths. Both committed kernel logs (results/identifiability/kernels_part{1,2}.log) end in that error, after the
+kernels were written, and the stimuli part read a file noise_shape.npz whose origin is not recorded. The committed
+noise bank therefore cannot be rebuilt. The procedure now runs end to end: residual trials shorter than 512 samples
+are left out of the pooled spectrum, each kernels run writes its pooled log-spectrum with its trial count
+(noise_shape_<first subject>.npz), and the stimuli part combines all such files into noise_shape.npz when that file
+does not exist yet. A noise bank built this way is well defined and reproducible, but it is not the one behind the
+committed cells, so a map computed from it is a new map. The kernels are unaffected by this change.
 """
-import argparse, json, os, sys, time
+import argparse, glob, json, os, sys, time
 import numpy as np
 from scipy.signal import butter, resample_poly, welch
 from scipy.ndimage import median_filter
@@ -60,12 +62,31 @@ def bank_outputs(F64_list):
     return H, L
 
 
+NPERSEG = 512
+
+
+def noise_logspectrum(resid_list):
+    """mean log Welch spectrum (0-32 Hz grid) over the residual trials long enough for one 512-sample segment, and the
+    number of trials used. Shorter trials are left out: they yield a coarser frequency grid that cannot be averaged."""
+    fr = np.fft.rfftfreq(NPERSEG, 1 / FS); acc = [np.log(welch(r, fs=FS, nperseg=NPERSEG, noverlap=NPERSEG // 2)[1] + 1e-30) for r in resid_list if len(r) >= NPERSEG]
+    if not acc: raise ValueError(f'no residual trial has {NPERSEG} samples or more')
+    return fr, np.mean(acc, 0), len(acc)
+
+
+def shape_from_logspectrum(logmean):
+    """smoothed relative amplitude shape from a mean log power spectrum (median filter over 9 bins, unit mean power)."""
+    m = median_filter(np.exp(logmean), size=9, mode='nearest'); return np.sqrt(m / m.mean())
+
+
 def noise_shape(resid_list):
     """pooled smoothed amplitude spectrum shape on a 0-32 Hz grid (relative), from residual trials."""
-    fr = None; acc = []
-    for r in resid_list:
-        f, p = welch(r, fs=FS, nperseg=512, noverlap=256); acc.append(np.log(p + 1e-30)); fr = f
-    m = np.exp(np.mean(acc, 0)); m = median_filter(m, size=9, mode='nearest'); return fr, np.sqrt(m / m.mean())
+    fr, logmean, _ = noise_logspectrum(resid_list); return fr, shape_from_logspectrum(logmean)
+
+
+def combine_noise_parts(paths):
+    """noise shape from several kernels runs: their mean log spectra weighted by trial count, then smoothed."""
+    zs = [np.load(p) for p in sorted(paths)]; n = np.array([float(z['n']) for z in zs])
+    logmean = sum(w * z['logmean'] for w, z in zip(n, zs)) / n.sum(); return zs[0]['fr'], shape_from_logspectrum(logmean), int(n.sum())
 
 
 def make_noise(T, fr, shape, rng):
@@ -84,9 +105,14 @@ def main():
     np.savez(f'{OUT}/standardisation.npz', hmu=hmu, hsd=hsd, lmu=lmu, lsd=lsd)
     print(f"pool: {len(pool)} stimuli over {len(set(p[0] for p in pool))} tempi; bank outputs in {time.time()-t0:.0f}s", flush=True)
     if a.part == 'stimuli':
-        # noise spectrum shape: use the pooled residual shape saved by the kernels part if present, else 1/f
+        # noise spectrum shape: an existing noise_shape.npz is used as it is; otherwise the pooled residual spectra written
+        # by the kernels runs are combined into it; failing both, a 1/f shape (with a warning)
+        parts = [p for p in glob.glob(f'{OUT}/noise_shape_*.npz') if 'logmean' in np.load(p).files]
         if os.path.exists(f'{OUT}/noise_shape.npz'):
             z = np.load(f'{OUT}/noise_shape.npz'); fr, shape = z['fr'], z['shape']
+        elif parts:
+            fr, shape, ntr = combine_noise_parts(parts); np.savez(f'{OUT}/noise_shape.npz', fr=fr, shape=shape, n=ntr)
+            print(f"noise shape combined from {len(parts)} kernels runs ({ntr} residual trials) and written to noise_shape.npz")
         else:
             fr = np.linspace(0, 32, 257); shape = 1 / np.sqrt(np.maximum(fr, 0.25)); shape /= shape.mean(); print("WARNING: using 1/f noise shape (kernels part not run yet)")
         n = len(pool); A_a = np.lib.format.open_memmap(f'{OUT}/A_a.npy', 'w+', np.float32, (n, NA, NA)); A_al = np.lib.format.open_memmap(f'{OUT}/A_al.npy', 'w+', np.float32, (n, NA, NA))
@@ -118,7 +144,9 @@ def main():
             resid_all += res[:20]
             print(f"  kernels {s}: sd_e {kern[s]['sd_e']:.3f} sd_o {kern[s]['sd_o']:.3f} sd_res {kern[s]['sd_res']:.3f} ({time.time()-t0:.0f}s)", flush=True)
         json.dump(kern, open(f'{OUT}/kernels_{a.subjects.replace(",", "_")[:40]}.json', 'w'))
-        fr, shape = noise_shape(resid_all); np.savez(f'{OUT}/noise_shape_{a.subjects.split(",")[0]}.npz', fr=fr, shape=shape)
+        fr, logmean, ntr = noise_logspectrum(resid_all)
+        np.savez(f'{OUT}/noise_shape_{a.subjects.split(",")[0]}.npz', fr=fr, shape=shape_from_logspectrum(logmean), logmean=logmean, n=ntr)
+        print(f"noise spectrum from {ntr} of {len(resid_all)} residual trials (trials shorter than {NPERSEG} samples left out)", flush=True)
         print(f"kernels part done in {time.time()-t0:.0f}s", flush=True)
 
 

@@ -4,6 +4,19 @@ The repository has no tagged release yet. This file records the states that matt
 the changes between them. Commit hashes are the reference until a release is tagged. Results files are never
 modified after the commit that reports them (see `CONTRIBUTING.md`).
 
+## Unreleased: licence, citation metadata, corrected noise-shape step (2026-12-01)
+
+* Licence: code under Apache License 2.0 (`LICENSE`, `NOTICE` with the citation request); documentation,
+  figures, manuscript draft and derived results under CC BY 4.0 (`LICENSE-docs.md`).
+* Citation metadata: the associated article (Andrew A. Lane, "Beat-Locked EEG Measures Stimulus-Locked
+  Processing: Calibrated Bounds on Detecting Neural Entrainment", under review) as the preferred citation in
+  `CITATION.cff`, the README and `NOTICE`.
+* `weineck/identifiability_precompute.py`: the noise-shape step no longer fails on residual trials shorter than
+  512 samples, and the stimuli part combines the spectra of the kernels runs. Kernel fits unchanged. The
+  committed cells were not regenerated; their noise shape remains of unrecorded origin
+  (`docs/REPRODUCIBILITY.md`, section 7). Three tests added.
+* AI-assistance statement added to the README.
+
 ## Unreleased: preparation for public release (2026-11-30)
 
 Documentation and portability only. No results file, analysis plan, decision rule or numerical routine was

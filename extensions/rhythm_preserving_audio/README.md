@@ -153,8 +153,9 @@ study depends on it.
   Stability AI under the Stability AI Community License, which permits research and non-commercial use. Anyone
   running the model-dependent steps obtains the weights from the publisher and accepts that licence. Latents and
   checkpoints derived from them are git-ignored.
-* **Code.** No licence has yet been attached to the code in this repository (root README, section 13). When
-  one is, it will not extend to the pretrained model or to third-party packages.
+* **Code and documents.** The code is licensed under the Apache License 2.0, and the documentation, figures and
+  results under CC BY 4.0, as for the whole repository (root `LICENSE`, `NOTICE` and `LICENSE-docs.md`). Neither
+  licence extends to the pretrained model or to third-party packages.
 
 ## Citation
 
