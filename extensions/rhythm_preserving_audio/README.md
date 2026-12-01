@@ -113,12 +113,13 @@ matched comparison is made below the spectral change of the intended edit (`RESU
 
 ## Running it
 
-Python 3.13. Versions are in [`requirements.txt`](requirements.txt). From the repository root:
+Python 3.13. Versions are in [`requirements.txt`](requirements.txt). The environment is separate from the EEG
+study's (about 5 GB with torch). From the repository root:
 
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install -r extensions/rhythm_preserving_audio/requirements.txt
-.venv/bin/python -m unittest discover -s extensions/rhythm_preserving_audio/tests -v
+python3 -m venv .venv-rpa
+.venv-rpa/bin/pip install -r extensions/rhythm_preserving_audio/requirements.txt
+.venv-rpa/bin/python -m unittest discover -s extensions/rhythm_preserving_audio/tests -v
 ```
 
 **Without any model weights** the unit tests and the two synthetic validations run
@@ -152,8 +153,8 @@ study depends on it.
   Stability AI under the Stability AI Community License, which permits research and non-commercial use. Anyone
   running the model-dependent steps obtains the weights from the publisher and accepts that licence. Latents and
   checkpoints derived from them are git-ignored.
-* **Code.** The code in this directory is covered by the licence of the repository (see the repository root).
-  That licence does not extend to the pretrained model or to third-party packages.
+* **Code.** No licence has yet been attached to the code in this repository (root README, section 13). When
+  one is, it will not extend to the pretrained model or to third-party packages.
 
 ## Citation
 

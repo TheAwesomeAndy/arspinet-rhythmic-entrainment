@@ -2,11 +2,10 @@
 
 *Written 2026-11-08, one day before the analysis plan was frozen. This document is the assessment that turned
 the initial study proposal into the design recorded in [`PREREGISTRATION_DRAFT.md`](PREREGISTRATION_DRAFT.md).
-It was edited on 2026-11-30 for readers outside the project: planning notes addressed to the author were
-removed, and the initial proposal is summarised below instead of being reproduced. The scientific content,
+It was edited on 2026-11-30 for publication: planning notes were removed, and the initial proposal is
+summarised below instead of being reproduced. The scientific content,
 the measured values and the evidence labels are unchanged. The frozen plan (section 8) cites this document
-under its earlier name, `WEEK1_ASSESSMENT.md`. The original text is in the version history at commit
-`df8a459`.*
+under its earlier name, `WEEK1_ASSESSMENT.md`. The original text is in the version history of that file.*
 
 Inputs: the initial proposal, three sets of literature notes ([`lit_entrainment_debate.md`](lit_entrainment_debate.md),
 [`lit_datasets.md`](lit_datasets.md), [`lit_reservoir_novelty.md`](lit_reservoir_novelty.md)) and a same-day

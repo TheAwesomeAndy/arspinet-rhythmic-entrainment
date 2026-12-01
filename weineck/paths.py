@@ -11,7 +11,14 @@ checkout that holds the external reservoir file are siblings of this repository,
 Two environment variables move them without editing any script:
 
     ARSPINET_DATA_DIR       directory that holds weineck2022/ and nmedt/   (default <parent>/data_local)
-    ARSPINET_RESERVOIR_DIR  directory that holds experiment_zero.py        (default as above)
+    ARSPINET_RESERVOIR_DIR  directory that holds experiment_zero.py itself, not the checkout root (default as above)
+
+A third, ARSPINET_WEINECK_FEATS, names the stimulus feature file (Figure1_SourceData1.mat of OSF project y5xhs) for
+the two scripts that take no --feats argument: run_robustness_queue.sh and figures/make_figures.py (only when it
+rebuilds the Fig. 1b example traces). It is read by those scripts, not here.
+
+Expected contents: weineck2022/ holds the BrainVision files flat (Musentrain_subj<N>_block<k>.vhdr with their .vmrk
+and .eeg files, as in rawEEGdata_examples/ on OSF); nmedt/ holds the cleaned song files (song<NN>_Imputed.mat).
 
 Neither the data nor the reservoir file is part of this repository (docs/REPRODUCIBILITY.md). Nothing here
 is read by the numerical code: the module only builds path strings.

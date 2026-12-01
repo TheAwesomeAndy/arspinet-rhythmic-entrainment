@@ -58,7 +58,7 @@ interchangeably here.)
 
 **Numerical sampling.** Explicit Euler integration of dx/dt = v_θ from t_start to 0 on a uniform grid with
 round(32 · t_start) steps (32 steps over the full interval); Heun (second-order) is implemented and unit-tested but
-was not used in the evaluation. **Editing** is SDEdit-style (Meng et al. 2021, to be verified): the source latent is
+was not used in the evaluation. **Editing** is SDEdit-style (Meng et al. 2021; reference not yet checked against the source): the source latent is
 noised to x_{t_start} = (1 − t_start) x_src + t_start ε, then integrated to 0. t_start is the editing strength
 (0 = identity, 1 = generation from pure noise), the analogue of Stable Audio 3's `init_noise_level`.
 
@@ -101,7 +101,7 @@ Implemented, not executed in results: Heun sampler (unit-tested only), Stable Au
 Proposed only: Stable Audio 3 LoRA fine-tuning, inpainting-based source-conditioned LoRA, explicit beat-grid
 conditioning, rhythm-aware auxiliary loss, training-free latent guidance.
 
-## 2. Training evidence (measured, `results/rf_training.json`)
+## 2. Training record (measured, `results/rf_training.json`)
 
 * **Data** (`experiments/build_latents.py`, `results/latents_manifest.json`): procedurally synthesised music,
   no recorded or licensed audio. 12 rhythmic templates (kick / snare / hat / tonal-note patterns) split **by
@@ -111,8 +111,8 @@ conditioning, rhythm-aware auxiliary loss, training-free latent guidance.
   1.0–4.0 Hz; every excerpt holds exactly 16 beats (fixed-cycle-count rule). Train 216 compositions, validation 24,
   test 16 (tempi 2.0 and 3.0 Hz only). A leakage assertion (no template in two splits) passed.
 * **Optimisation (both)**: AdamW (lr 2e-4, weight decay 0.01), batch 32 random 32-frame crops (about 2.9 s),
-  gradient clipping 1.0, EMA 0.999 (EMA weights used for validation and evaluation), seed 0, **6000 steps
-  completed**, CPU (4 threads).
+  gradient clipping 1.0, EMA 0.999 (EMA weights used for validation and evaluation), seed 0, 6000 steps
+  completed, CPU (4 threads).
 
 | | V0 | V1 |
 |---|---|---|
@@ -197,8 +197,7 @@ not interpreted as magnitudes, which is why the periodic family was frozen as se
 
 * **Beat alignment (informed beat F1) and tempo error** were pre-specified as secondary measures but the
   evaluation script did not compute them for model outputs. They exist in the metric suite and were validated on
-  synthetic controls only. Outputs are deterministic (fixed seeds) and can be re-scored; this was not done, to
-  avoid a further analysis cycle. Section 6, C2, lists the other pre-specified quantities the script does not
+  synthetic controls only. Outputs are deterministic (fixed seeds) and can be re-scored; this was not done. Section 6, C2, lists the other pre-specified quantities the script does not
   compute.
 * **Stable Audio 3** (pretrained edit or LoRA): not run (section 5).
 * **No perceptual, emotional, neurological or therapeutic outcome** was measured or is implied.
@@ -240,9 +239,9 @@ its results enters that publication.
 
 | | items |
 |---|---|
-| Established methods (literature to verify before citing) | rectified flow / flow matching (Liu et al. 2022; Lipman et al. 2022), SDEdit (Meng et al. 2021), FiLM (Perez et al. 2018), spectral-flux onset detection and ±50 / ±70 ms MIR tolerances, dynamic-programming beat tracking (Ellis 2007), Stable Audio 3 (arXiv:2605.17991) |
-| Original experimental contributions of this project | the paired synthetic editing benchmark with exact timing ground truth and template-level splits; the matched-transformation comparison rule (rhythm compared at equal spectral change); the measured V0 vs V1 result under frozen rules |
-| Possible methodological contributions, needing a literature check | alias-floor normalisation and lag-0 specificity as a correction for periodic-grid aliasing in onset-based evaluation of generative audio; nonperiodic probe stimuli as an evaluation design; pairing a timing-blind spectral measure with alias-aware timing measures |
+| Established methods (references not yet checked against their sources) | rectified flow / flow matching (Liu et al. 2022; Lipman et al. 2022), SDEdit (Meng et al. 2021), FiLM (Perez et al. 2018), spectral-flux onset detection and ±50 / ±70 ms MIR tolerances, dynamic-programming beat tracking (Ellis 2007), Stable Audio 3 (arXiv:2605.17991) |
+| Experimental contributions of this investigation | the paired synthetic editing benchmark with exact timing ground truth and template-level splits; the matched-transformation comparison rule (rhythm compared at equal spectral change); the measured V0 vs V1 result under frozen rules |
+| Possible methodological contributions (no literature check has been made) | alias-floor normalisation and lag-0 specificity as a correction for periodic-grid aliasing in onset-based evaluation of generative audio; nonperiodic probe stimuli as an evaluation design; pairing a timing-blind spectral measure with alias-aware timing measures |
 | Future work (proposal) | the same protocol on Stable Audio 3 (pretrained and LoRA); real recordings with annotated onsets; explicit beat conditioning or rhythm-aware losses; unpaired editing; perceptual validation (would need a human-subjects protocol) |
 
 ## 5. Scope and limitations
@@ -268,8 +267,8 @@ its results enters that publication.
   quantities listed in section 6, C2.
 * **The timing rule rejects one untouched source in each family** (section 6, C4), so its ceiling on these
   16 compositions is 7 of 8, not 8 of 8.
-* **Literature not yet checked.** The established methods in the table of section 4 are cited from general
-  knowledge and need verification before formal citation. Whether alias-floor normalisation, lag-0 specificity
+* **No literature review was carried out.** The references to established methods in the table of section 4
+  have not been checked against their sources. Whether alias-floor normalisation, lag-0 specificity
   and nonperiodic probes are new in the evaluation of generative audio has not been checked.
 * **No perceptual, emotional, neurological or therapeutic claim** is made or implied.
 
@@ -394,12 +393,12 @@ can be regenerated from the scripts.
 **Reproduction** (from the repository root, CPU). The first block needs no model weights.
 
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install -r extensions/rhythm_preserving_audio/requirements.txt
+python3 -m venv .venv-rpa
+.venv-rpa/bin/pip install -r extensions/rhythm_preserving_audio/requirements.txt
 cd extensions/rhythm_preserving_audio
-../../.venv/bin/python -m unittest discover -s tests -v        # 23 tests
-../../.venv/bin/python experiments/validate_metrics.py         # simulated controls -> results/metric_validation.json
-../../.venv/bin/python experiments/validate_aliasing.py        # simulated controls -> results/aliasing_validation.json
+../../.venv-rpa/bin/python -m unittest discover -s tests -v        # 23 tests
+../../.venv-rpa/bin/python experiments/validate_metrics.py         # simulated controls -> results/metric_validation.json
+../../.venv-rpa/bin/python experiments/validate_aliasing.py        # simulated controls -> results/aliasing_validation.json
 ```
 
 The two validation scripts write into `results/`. Run them in a copy of the tree if the committed files are to
@@ -409,11 +408,11 @@ The second block needs the `stable-audio-3` package and the SAME-S weights (Stab
 directory named by `RPA_MODEL_DIR`, in the form `src/model.py` expects (see C6).
 
 ```bash
-.venv/bin/pip install --no-deps git+https://github.com/Stability-AI/stable-audio-3@4007b6f2987bcb760626c2b4ae3e3541753984e9
+.venv-rpa/bin/pip install --no-deps git+https://github.com/Stability-AI/stable-audio-3@4007b6f2987bcb760626c2b4ae3e3541753984e9
 export RPA_MODEL_DIR=/path/to/sa3      # base_bf16.safetensors, base_config.json
 cd extensions/rhythm_preserving_audio
-../../.venv/bin/python experiments/build_latents.py            # synthetic dataset + SAME-S latents
-../../.venv/bin/python experiments/train_rf.py --steps 6000    # V0, V1 (about 7.5 min each on 4 CPU threads)
-../../.venv/bin/python experiments/eval_rf.py                  # held-out evaluation, frozen rules
-../../.venv/bin/python src/visualize.py                        # figures
+../../.venv-rpa/bin/python experiments/build_latents.py            # synthetic dataset + SAME-S latents
+../../.venv-rpa/bin/python experiments/train_rf.py --steps 6000    # V0, V1 (about 7.5 min each on 4 CPU threads)
+../../.venv-rpa/bin/python experiments/eval_rf.py                  # held-out evaluation, frozen rules
+../../.venv-rpa/bin/python src/visualize.py                        # figures
 ```

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item 1: beat-tagging across the 13 stimulation tempi, drive vs reservoir readouts (Q1).
+"""Tempo curve (Q1): beat-tagging across the 13 stimulation tempi, drive vs reservoir readouts (Q1).
 
 Per participant: trials with a known tempo (one-to-one duration match, plus ambiguous trials
 whose candidates all share a tempo). Drive = fronto-central cluster mean (Fz FC1 FC2 Cz F3 F4

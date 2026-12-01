@@ -8,6 +8,7 @@ identifiability_merge_a4.py are kept as they are in the existing file.
 import json, glob, os, re
 import numpy as np
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+plt.rcParams.update({'font.family': ['Inter', 'sans-serif', 'DejaVu Sans'], 'text.hinting': 'no_hinting', 'figure.dpi': 200})   # rendering settings of the committed images (see figures/make_figures.py)
 from paths import RESULTS, DOCS
 
 D = f'{RESULTS}/identifiability'; FIG = f'{DOCS}/figures'

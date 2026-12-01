@@ -107,7 +107,7 @@ def main():
             best = None
             for lam in LAMS:
                 rs = []
-                for v in tr[:min(len(tr), 12)]:                                      # inner folds capped at 12 (as before)
+                for v in tr[:min(len(tr), 12)]:                                      # inner folds capped at 12 (as in the stage-1 runs)
                     W = solve(A_tr - A_i[v], B_tr - B_i[v], lam)
                     rs.append(corr_fc(XL[v] @ W, X64[v]))
                 if best is None or np.mean(rs) > best[1]:

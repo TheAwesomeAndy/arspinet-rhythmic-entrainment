@@ -7,8 +7,9 @@ modified after the commit that reports them (see `CONTRIBUTING.md`).
 ## Unreleased: preparation for public release (2026-11-30)
 
 Documentation and portability only. No results file, analysis plan, decision rule or numerical routine was
-changed. Every merge output, the figure numbers and `numbers.tex` were regenerated and found byte-identical to
-the committed files before and after these changes (`docs/REPRODUCIBILITY.md`, section 6).
+changed. Every merge output that can be rebuilt from committed files, the figure numbers and `numbers.tex`
+were regenerated and found byte-identical to the committed files after these changes
+(`docs/REPRODUCIBILITY.md`, section 6).
 
 * README rebuilt as the scientific entry point. New `docs/REPRODUCIBILITY.md`, `docs/TRACEABILITY.md`,
   `CONTRIBUTING.md`, `requirements.txt`, and a README and results document for the generative-audio
@@ -22,8 +23,7 @@ the committed files before and after these changes (`docs/REPRODUCIBILITY.md`, s
 * Dated correction notes added to `docs/STAGE2_RESULTS.md`, `docs/IDENTIFIABILITY_RESULTS.md` and
   `docs/UNDERFIT_CHECK.md` (stated tolerances and one table label). No verdict is affected.
 * Fig. 1 caption corrected: the example trial is stored in the repository.
-* Internal working material removed from the tree and kept in the history at `df8a459`. Renamed paths are
-  listed in the README, section 14.
+* Superseded working documents removed or renamed (README, section 14).
 * Known and unresolved: the external reservoir revision is not pinned, and the noise statistics of the
   identifiability simulation cannot be rebuilt (`docs/REPRODUCIBILITY.md`, sections 4 and 7).
 
@@ -31,9 +31,10 @@ the committed files before and after these changes (`docs/REPRODUCIBILITY.md`, s
 
 A separate investigation under `extensions/rhythm_preserving_audio/`. It touches nothing outside that folder.
 
-## Manuscript preparation (`de80766`, 2026-11-17)
+## Manuscript preparation (`de3269e`, 2026-11-17)
 
-Last commit that changes any EEG analysis script, results file, figure number or manuscript macro.
+Last commit that changes a results file, a figure number, a manuscript macro or the numerics of an analysis
+script.
 Identifiability procedure documented as an entry point with a regression test (`66a496d`).
 
 ## Exploratory follow-ups (2026-11-09 to 2026-11-12)

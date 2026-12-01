@@ -10,7 +10,7 @@ it, and its reproduction status. Reproduction levels are defined in
 |---|---|
 | Manuscript source in the repository | `docs/manuscript/main.tex`, a six-page draft dated 2026-11-12, with `main.pdf` built from it. No macro used by `main.tex` has changed value since that build (checked against `numbers.tex` at commit `4ddf1e0`) |
 | Later revision | A longer revision exists outside the repository. The passages staged for it are in `docs/manuscript/staged_revisions.md`. Statements that occur only in that revision (Propositions 1 and 2, the NMED-T sentence, the ethics statement) are mapped in section 6 from the staged text |
-| Published version | none identified at the time of writing. Section names and figure numbers below follow the draft and must be re-checked against the published article |
+| Published version | none recorded in this repository as of 2026-11-30. Section names and figure numbers below follow the draft and must be re-checked against the published article |
 
 Correspondence marked **verified** was checked by following the chain from the manuscript macro to the results
 file in the current tree. Correspondence marked **inferred** follows from the documents but was not traced
@@ -45,8 +45,8 @@ from the per-trial statistics stored in the same files.
 ## 3. Hypotheses and analyses
 
 "Layer" is the evidential status the manuscript assigns: confirmatory (specified in the plan frozen at
-`935c80a`), exploratory (plan or rule committed before the analysis ran, after the stage-2 result was known),
-or simulated.
+`935c80a`), exploratory (run after the stage-2 result was known, in most cases under a plan or rule committed
+beforehand, with the exceptions named in the table), or simulated.
 
 | Manuscript statement (draft section) | Layer | Plan or rule | Code | Results file and key | Results document | Status |
 |---|---|---|---|---|---|---|

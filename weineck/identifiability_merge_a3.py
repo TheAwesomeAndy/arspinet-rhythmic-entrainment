@@ -8,6 +8,7 @@ import json, glob, os, sys
 import numpy as np
 from scipy.stats import beta as betad
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+plt.rcParams.update({'font.family': ['Inter', 'sans-serif', 'DejaVu Sans'], 'text.hinting': 'no_hinting', 'figure.dpi': 200})   # rendering settings of the committed images (see figures/make_figures.py)
 from paths import RESULTS, DOCS
 sys.argv = sys.argv[:1]
 from identifiability_sim import Store

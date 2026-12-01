@@ -10,9 +10,9 @@ analysis plan as it was frozen before the group tests, every later plan and deci
 the derived results for all participants, and the scripts that generate the manuscript's figures and numbers
 from those results.
 
-* **Associated manuscript.** Draft in [`docs/manuscript/`](docs/manuscript/), prepared in the format of *IEEE
-  Transactions on Neural Systems and Rehabilitation Engineering*. Final title, author list, publication status
-  and DOI are not yet recorded here and will be added when they exist.
+* **Associated manuscript.** [`docs/manuscript/`](docs/manuscript/) holds an earlier six-page draft in the
+  format of *IEEE Transactions on Neural Systems and Rehabilitation Engineering*. The final text is not in the
+  repository. Title, author list and DOI of the published article will be recorded here on publication.
 * **Data.** Weineck, Wen & Henry (2022), open EEG, 34 participants, music at 13 tempi. Not redistributed here.
 * **Status of the study.** Confirmatory two-stage test complete. Exploratory follow-ups and the identifiability
   simulation complete. Generalization to a second dataset not done.
@@ -77,8 +77,8 @@ its addendum precede the results they govern, and no confirmatory results file w
 ([`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md), section 6.3).
 
 Plans, decision rules and results documents are kept as they were written. Corrections appear as dated notes
-beside the original text, and the frozen documents retain their working vocabulary (for example "the brief",
-which means the author's written specification of an analysis).
+beside the original text, and the frozen documents retain their working vocabulary. Labels such as L, N0, R,
+Rs, Q1, Q2, "Theory 3", W80 and "World A" are defined in [`docs/GLOSSARY.md`](docs/GLOSSARY.md).
 
 ## 4. Principal findings
 
@@ -190,6 +190,7 @@ no code with the affective-decoding work apart from the reservoir class itself
 | [`docs/ROBUSTNESS_PLAN.md`](docs/ROBUSTNESS_PLAN.md), [`docs/ROBUSTNESS_RESULTS.md`](docs/ROBUSTNESS_RESULTS.md) | exploratory: eleven-row robustness grid and the IAAFT decomposition |
 | [`docs/CYCLE_COUNT_CONTROL.md`](docs/CYCLE_COUNT_CONTROL.md) | exploratory: tempo curve rescored on a fixed number of beat cycles |
 | [`docs/IDENTIFIABILITY_PLAN.md`](docs/IDENTIFIABILITY_PLAN.md), [`docs/IDENTIFIABILITY_RESULTS.md`](docs/IDENTIFIABILITY_RESULTS.md) | simulated: what the oscillator comparison can detect, with addenda A3, A4 and A4.1 |
+| [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | the labels and working vocabulary of the plans and results documents |
 | [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md) | from each manuscript statement to its code, results file and reproduction status |
 | [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) | environment, data, run order, verification record, known issues |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | record-keeping conventions: evidence layers, records that are not edited, invariants, how to add an analysis |
@@ -208,14 +209,14 @@ Python 3.13.
 git clone https://github.com/TheAwesomeAndy/arspinet-rhythmic-entrainment.git
 cd arspinet-rhythmic-entrainment
 python3.13 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt        # or requirements-lock.txt for the complete resolved environment
 python3 -m unittest discover -s weineck/tests -v
 ```
 
 The tests need no data and take a few seconds. They check that the building blocks behave as specified on
-synthetic fixtures, and that the committed summary files, figure numbers and manuscript macros still follow
-from the committed results. Three tests that re-run a simulated cell are skipped on a fresh clone, because
-they need statistics that are not distributed. A skip there means "not checked here", not "passed".
+synthetic fixtures, and that the committed summary files and manuscript macros still follow from the committed
+results. Three tests are skipped on a fresh clone, because they need statistics that are not distributed: two
+re-run a simulated cell and one recomputes a component correlation. A skip there means "not checked here", not "passed".
 
 Passing tests are not a reproduction of the study. What has been reproduced, what is only recorded, and what
 cannot be reproduced at present is set out in [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
@@ -225,12 +226,18 @@ cannot be reproduced at present is set out in [`docs/REPRODUCIBILITY.md`](docs/R
 Three levels, in increasing cost.
 
 1. **From the committed results to the manuscript numbers** (no data, seconds). Re-run the merge scripts, then
-   `weineck/figures/make_figures.py` and `docs/manuscript/make_numbers.py`. Every output has been verified
-   identical to the committed file. The figure script needs the full Git history.
-2. **From the public data to the results** (14.1 GB of EEG, hours on four cores). Set `ARSPINET_DATA_DIR` and
-   follow the run order in [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md), section 5. Everything that
-   does not pass through the reservoir (H2, the underfitting check, the IAAFT decomposition, the oscillator
-   comparison) needs only this repository and the public data.
+   `weineck/figures/make_figures.py` and `docs/manuscript/make_numbers.py`. Every merge output that can be
+   rebuilt from committed files, the figure numbers, the captions and `numbers.tex` were regenerated
+   byte-identical. Two exceptions are documented: the merge of addendum A3 needs statistics that are not
+   distributed, and five of the seven figure images differ from a re-render in under 1 % of pixels. The figure
+   script needs the full Git history.
+2. **From the public data to the results** (14.1 GB of EEG, hours on four cores). Set `ARSPINET_DATA_DIR`
+   (layout in [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md), section 3) and
+   follow the run order in [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md), section 5. The underfitting
+   check, the oscillator comparison and the identifiability kernels need only this repository and the public
+   data. The confirmatory script and the robustness grid compute the reservoir readouts in the same run as
+   H2 and the IAAFT decomposition, so they also need the external reservoir file to start, although the
+   values of H2 and of the decomposition do not pass through the reservoir.
 3. **Reservoir readouts and simulated cells.** These currently have barriers that a third party cannot remove,
    stated in the next section.
 
@@ -252,18 +259,23 @@ python3 identifiability_procedure.py --r 0.04 --trials 40 --ntempi 12 \
 Output: `summary.json` with, per cell, the detection rate of the full rule and of its first criterion with
 Clopper-Pearson 95 % intervals, the false-positive rate at w = 0, and the amplitude share at 80 % power with
 its bracket and variance share. `--world A|B|C` and `--nested` select the variants of addendum A3.
-`--rho-report` computes the correlation of the evoked and oscillator predictions without simulating. The first
-command currently stops with an error after writing the kernels, for the reason given below.
+`--rho-report` computes the correlation of the evoked and oscillator predictions without simulating.
+
+As committed, the first command stops with an error after writing the kernels, and the second then falls back
+to a 1/f noise shape with a printed warning. A map computed this way is a valid new map, with noise that
+differs from the noise behind the committed cells. The reason is given in the next section.
 
 ## 10. Known limits of reproducibility
 
-Two gaps are open. Neither indicates that a result is wrong. Both mean that a result cannot at present be
+Two gaps are open. Neither changes a reported number. Both mean that a result cannot at present be
 regenerated by someone who has only this repository and the public data.
 
 1. **The reservoir implementation is external and its revision is not pinned.** The class `LIFReservoir` is
-   imported from a file of the ARSPI-Net dissertation codebase, located through `ARSPINET_RESERVOIR_DIR`. The
+   imported from a file of the ARSPI-Net dissertation codebase. `ARSPINET_RESERVOIR_DIR` names the directory
+   that holds that file. The
    revision used for the committed runs was not recorded, and the reservoir's stated parameters are that
-   file's defaults. H2 and every reservoir-free analysis are unaffected. H1, H3 and every reservoir column are.
+   file's defaults. The values of H2, the IAAFT decomposition, the underfitting check and the oscillator
+   comparison do not depend on the reservoir. H1, H3 and every reservoir column do.
 2. **The noise statistics of the identifiability simulation cannot be rebuilt.** The step that computes the
    pooled noise spectrum fails as committed, and the file that the committed cells actually used has no
    recorded origin. The 141 simulated cells are committed with their per-dataset values, and every summary
@@ -279,9 +291,9 @@ penalty sitting at the edge of its grid in 60 % of held-out trials) are in
 | Dataset | Source | Licence | In this repository |
 |---|---|---|---|
 | Weineck, Wen & Henry (2022). Neural synchronization is strongest to the spectral flux of slow music and depends on familiarity and beat salience. *eLife* 11:e75515 | OSF, doi:[10.17605/OSF.IO/Y5XHS](https://doi.org/10.17605/OSF.IO/Y5XHS) | CC BY 4.0 | derived statistics only, plus one 15 s example trial of one participant for Fig. 1b (`weineck/results/fig1_traces.npz`) |
-| NMED-T (Losorelli, Nguyen, Dmochowski & Kaneshiro, 2017) | Stanford Digital Repository, https://purl.stanford.edu/jn859kj8079 | CC BY | derived pilot statistics only. The audio is not distributed by its authors and is not used |
+| NMED-T (Losorelli, Nguyen, Dmochowski & Kaneshiro, 2017) | Stanford Digital Repository, https://purl.stanford.edu/jn859kj8079 | CC BY 3.0 (as stated on the record) | derived pilot statistics only. The audio is not distributed by its authors and is not used |
 
-No raw recording is redistributed. Participant identifiers in the results files are the numeric codes of the
+Apart from that one excerpt, no raw recording is redistributed. Participant identifiers in the results files are the numeric codes of the
 public, de-identified datasets. The original study was approved by the Ethics Council of the Max Planck Society
 (Weineck et al. 2022, Methods). Users of the derived results should cite the original datasets.
 
@@ -293,10 +305,11 @@ No release has been tagged yet. Until one exists, cite a commit.
 |---|---|
 | Analysis plan frozen | `935c80a` (2026-11-09) |
 | Stage-2 confirmatory results | `c8b1503` (2026-11-09) |
-| Last change to any EEG analysis script or results file | `de80766` (2026-11-17). Later commits add tests, documentation, portable paths and the separate audio investigation. No results file has changed since |
+| Last change to a results file, a figure number or the numerics of an analysis script | `de3269e` (2026-11-17). Later commits add tests, documentation, portable paths and the separate audio investigation. No results file has changed since |
 
 A tagged release and an archived copy with a DOI are planned to accompany the publication. The name
-`v1.0-tnsre-submission`, which appears in earlier documents, is a planned name and not an existing tag.
+`v1.0-tnsre-submission`, which appears in earlier versions of this repository, was a planned name and is not an
+existing tag.
 
 To cite the software, see [`CITATION.cff`](CITATION.cff), or:
 
@@ -336,10 +349,10 @@ Earlier documents and commit messages refer to some files under previous names.
 
 | Earlier path | Now |
 |---|---|
-| `WEEK1_ASSESSMENT.md` (cited in the frozen plan, section 8) | [`docs/DESIGN_RATIONALE.md`](docs/DESIGN_RATIONALE.md), edited for public readers. Original in the history at `df8a459` |
+| `WEEK1_ASSESSMENT.md` (cited in the frozen plan, section 8) | [`docs/DESIGN_RATIONALE.md`](docs/DESIGN_RATIONALE.md), edited for publication. The original text is in the version history of that file |
 | `docs/manuscript/pending_submission_edits.md` | [`docs/manuscript/staged_revisions.md`](docs/manuscript/staged_revisions.md) |
 | `extensions/rhythm_preserving_audio/RESEARCH_EVIDENCE.md` | [`extensions/rhythm_preserving_audio/RESULTS.md`](extensions/rhythm_preserving_audio/RESULTS.md) |
-| `docs/FINAL_ENGINEERING_AUDIT.md` | findings carried into [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md). Original in the history at `df8a459` |
+| `docs/FINAL_ENGINEERING_AUDIT.md` | findings carried into [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) |
 
 ## 15. Author
 

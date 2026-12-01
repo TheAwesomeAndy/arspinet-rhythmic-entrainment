@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""B. Cycle-count control for the 13-tempo curve (EXPLORATORY).
+"""Cycle-count control for the 13-tempo curve (EXPLORATORY).
 The tagging statistic in tempo_curve.py concatenates all tempo-known trials of a tempo, so faster
 tempi carry more beat cycles per second of data. Here, per participant, the concatenated drive of
 every tempo is truncated to the SAME number of beat cycles (the minimum available across that

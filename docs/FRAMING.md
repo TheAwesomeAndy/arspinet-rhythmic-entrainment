@@ -36,7 +36,9 @@ addendum A1) was designed to be informative whichever way it came out; it has no
    stimulus-locked response at single-listen SNR was the parsimonious account when stage 2 was
    read. The exploratory underfitting check has since excluded it (item 7). Envelope and squared
    statistics on the residual are null: what survives is phase-coherent power at the beat
-   and its octave, not amplitude modulation.
+   and its octave, not amplitude modulation. (The IAAFT decomposition in item 9 refines this reading: about
+   two thirds of the residual effect is retained by surrogates that keep only the amplitude spectrum, so
+   "phase-coherent" applies to the smaller, phase-dependent part.)
 2. **H1 and H3: the reservoir is equivalent to the linear statistic** (measured). On the
    drive, delta(reservoir unit-PC1) - delta(linear) = -0.005, TOST within +-0.10 passes; on
    the residual the same, -0.001. The reservoir exceeds the envelope and square statistics
@@ -60,8 +62,8 @@ addendum A1) was designed to be informative whichever way it came out; it has no
    nominal rate (0.00-0.04, simulated). The rejected nulls are recorded in the
    pre-registration.
 5. **What single-listen data can see** (measured, NMED-T): beat tagging detectable in 5-90 %
-   of single listens depending on the song, mostly at metrical subdivisions. We found no
-   published single-listen tagging table for NMED-T; if one exists we will cite it.
+   of single listens depending on the song, mostly at metrical subdivisions. No published
+   single-listen tagging table for NMED-T was located in the searches recorded in `docs/lit_datasets.md`.
 6. **The instrument, characterised** (simulated and measured): gain 1.42-1.44 flat over
    1-4 Hz, zero measurable group delay, firing rate 0.126-0.128 on every drive,
    weight-shuffled control indistinguishable. The canonical reservoir's linear readout is a
@@ -80,7 +82,7 @@ addendum A1) was designed to be informative whichever way it came out; it has no
    3/34 participants positive; group-level -0.002), and there is no preferred-rate effect. The
    recovery and false-positive worlds behaved as required before the real data were touched.
 9. **Robustness grid: no row flipped** (`docs/ROBUSTNESS_RESULTS.md`). Audit: the H2 statistic is
-   the tagging of the TRF residual and never touches the reservoir, so the seed, rho and tau rows
+   the tagging of the TRF residual and never touches the reservoir, so the seed, rho and beta (leak, tau) rows
    are identical by construction and are labelled so; the reservoir-sensitive quantities are the
    H1/H3 equivalence and R minus Rs, which also held. The IAAFT decomposition splits the residual
    effect into a spectral part the surrogates keep (0.156) and a phase-dependent part they destroy

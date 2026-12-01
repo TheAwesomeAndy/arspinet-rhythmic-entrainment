@@ -36,7 +36,9 @@ Fig. 1b.
 ## 2. Environment
 
 Python 3.13. The versions in [`requirements.txt`](../requirements.txt) were verified to reproduce every merge
-output, the figure numbers and `numbers.tex` bit for bit (section 6). The versions used for the original
+output, the figure numbers and `numbers.tex` bit for bit (section 6).
+[`requirements-lock.txt`](../requirements-lock.txt) lists the complete resolved environment, transitive
+packages included, with which a fresh clone passed that check on 2026-11-30. The versions used for the original
 raw-data runs are not recorded beyond "Python 3.13, numpy 2.x" (visible in committed tracebacks).
 
 ```bash
@@ -61,11 +63,15 @@ No data are redistributed here. Obtain them from the original sources and observ
 | NMED-T, cleaned per-song EEG, 20 participants, 10 songs | Stanford Digital Repository, https://purl.stanford.edu/jn859kj8079 | CC BY (3.0 on the record) | 39.7 GB | exploratory pilot only (`pilot/`) |
 
 The stimulus features of the Weineck data (spectral flux, beat onsets, envelope, derivative, 128 Hz) are in
-`SourceData/Figure1_SourceData1.mat` of the OSF project. Every script that needs them takes the file as
+`SourceData/Figure1_SourceData1.mat` of the OSF project (a flat download from OSF names the file
+`SourceData__Figure1_SourceData1.mat`, the name that appears in the committed logs). Every script that needs them takes the file as
 `--feats`. The NMED-T audio is not distributed by its authors and is not used here.
 
 Directory layout. Scripts read the data location from the environment variable `ARSPINET_DATA_DIR`, which
-must contain `weineck2022/` (the BrainVision blocks) and, for the pilot, `nmedt/`. If the variable is unset,
+must contain `weineck2022/` and, for the pilot, `nmedt/`. The loader expects the BrainVision files of
+`rawEEGdata_examples/` flat in `weineck2022/`, named `Musentrain_subj<N>_block<k>.vhdr` with their `.vmrk` and
+`.eeg` files. The pilot expects the cleaned song files `song<NN>_Imputed.mat` in `nmedt/`. `SourceCode/` of the
+OSF project is not needed. If the variable is unset,
 the default is a directory `data_local/` next to the repository checkout, which is the layout the committed
 results were produced with. `--data` overrides it per run. See `weineck/paths.py`. Two scripts that take no
 `--feats` argument read the feature file from `ARSPINET_WEINECK_FEATS`: `weineck/run_robustness_queue.sh`, and
@@ -79,7 +85,9 @@ subgroup recovery, the one-to-one matching rule and its yield) are in [`weineck/
 Every reservoir readout uses the class `LIFReservoir` from the file
 `chapter5Experiments/experiment_zero.py` of the ARSPI-Net dissertation codebase
 (https://github.com/TheAwesomeAndy/dissoAdventureExperiments). That file is not part of this repository.
-Scripts locate it through `ARSPINET_RESERVOIR_DIR` (default: a checkout of that repository next to this one).
+Scripts locate it through `ARSPINET_RESERVOIR_DIR`, which must name the directory that contains
+`experiment_zero.py` itself (default: `chapter5Experiments/` in a checkout of that repository next to this
+one).
 Without it, the scripts that compute reservoir readouts stop at import with `No module named
 'experiment_zero'`.
 
@@ -96,8 +104,14 @@ cannot be checked from here. The shuffled-weight control rescales to a spectral 
 Consequence. H2, the IAAFT decomposition, the underfitting check, Theory 3 and the identifiability map do not
 pass through the reservoir. H1, H3, R minus Rs, the reservoir columns of the tempo curve, the calibration's
 reservoir columns and the pilot do. Those results are recorded, and consistent across the committed files, but
-they cannot be regenerated or audited by a third party until the file revision is pinned. Pinning it (commit
-hash and SHA-256 of the file as used) is an open item for the author.
+they cannot be regenerated or audited by a third party until the file revision is pinned (commit hash and
+SHA-256 of the file as used). That has not yet been done.
+
+Note on execution. `q2_residual.py`, `tempo_curve.py`, `robustness.py` and `cycle_count_control.py` import the
+reservoir when they start and compute its readouts in the same run as the reservoir-free statistics. They
+therefore need the file to be present even when only H2 or the IAAFT decomposition is of interest.
+`underfit_check.py`, `oscillator_heldout.py`, `oscillator_group.py` and the identifiability scripts do not
+import it.
 
 ## 5. Run order
 
@@ -107,13 +121,13 @@ the path given by `--out`. Write to a directory outside `weineck/results/` unles
 | Step | Command | Committed output | Notes |
 |---|---|---|---|
 | Synthetic calibration | `python3 ../calibration/synthetic_calibration.py --n-rep 8 --tempi 1.0,1.5,2.0,2.5,3.0,4.0 --snrs 0.05,0.1,0.2,0.4` | `calibration/results/synthetic_calibration_full.json` | reservoir needed for the R columns |
-| Power tables | `python3 ../calibration/power_q2.py --alphas 9:0.01,34:0.04 --out ...` and `--alphas 8:0.01,34:0.04` | `calibration/results/power_q2_twostage.json`, `power_q2_n8.json` | no data, no reservoir |
+| Power tables | `python3 ../calibration/power_q2.py --alphas 9:0.01,34:0.04 --amps 0.0,0.02,0.03,0.04 --reps 200 --out ...` and `python3 ../calibration/power_q2.py --alphas 8:0.01,34:0.04 --amps 0.0,0.03,0.04 --reps 200 --out ...` (arguments recovered from the committed files and the frozen plan, and confirmed by a byte-identical re-run) | `calibration/results/power_q2_twostage.json`, `power_q2_n8.json` | no data, no reservoir |
 | Stage 1 (Q2) | `python3 q2_residual.py --feats F --subjects 10,11,12,13,14,16,17,18 --out ...` | `results/q2_residual_stage1.json` | reservoir needed |
-| Stage 2 (Q2) | `python3 q2_residual.py --feats F --subjects <chunk> --out ...`, three chunks (participants 1 to 13, 14 to 25, 26 to 37), then `python3 q2_group_merge.py <merged.json> <chunk1> <chunk2> <chunk3>` | `results/q2_residual_stage2_chunk{1,2,3}.json`, `q2_residual_stage2_merged.json` | single-threaded BLAS |
+| Stage 2 (Q2) | `python3 q2_residual.py --feats F --subjects <chunk> --out ...`, three chunks (participants 1 to 13, 14 to 25, 26 to 37), then `python3 q2_group_merge.py <merged.json> <chunk1> <chunk2> <chunk3>` | `results/q2_residual_stage2_chunk{1,2,3}.json`, `q2_residual_stage2_merged.json` | reservoir needed. Single-threaded BLAS |
 | Tempo curve (Q1) | `python3 tempo_curve.py --feats F --subjects ... --out ...` | `results/tempo_curve_stage{1,2}.json` | reservoir needed |
 | Underfitting check | `python3 underfit_check.py --feats F --subjects <chunk> --out ...`, then `python3 underfit_merge.py <merged> <chunks>` | `results/underfit_chunk{1,2,3}.json`, `underfit_merged.json` | |
-| Theory 3 | `python3 oscillator_heldout.py --feats F --subjects <chunk> --out ...` (plus `--simulate hopf` and `--simulate trf` for the two validation worlds), then `python3 oscillator_merge.py <merged> <chunks>` | `results/oscillator_heldout_*`, `oscillator_sim_*` | about 15 minutes per participant |
-| Robustness grid | `python3 robustness.py --row <row> --feats F` for each of the eleven rows, then `python3 merge_robustness.py` | `results/robustness/<row>.json`, `results/robustness_table.json` | 58 to 72 minutes per row |
+| Theory 3 | `python3 oscillator_heldout.py --feats F --subjects <chunk> --out ...` (plus `--simulate hopf` and `--simulate trf` for the two validation worlds), then `python3 oscillator_merge.py <merged> <chunks>` for the real data and one further call per validation world, `python3 oscillator_merge.py results/oscillator_sim_hopf_merged.json results/oscillator_sim_hopf.json` and the same with `trf` | `results/oscillator_heldout_*`, `oscillator_sim_*` | about 15 minutes per participant |
+| Robustness grid | `python3 robustness.py --row <row> --feats F --out ...` for each of the eleven rows (without `--out` the script writes to `results/robustness/<row>.json`, the committed file), then `python3 merge_robustness.py` | `results/robustness/<row>.json`, `results/robustness_table.json` | reservoir needed. 58 to 72 minutes per row. The merge also writes `results/robustness_table.md` |
 | Cycle-count control | `python3 cycle_count_control.py --feats F --subjects <part> --out ...` | `results/cycle_count_part{1..4}.json` | reservoir needed |
 | Identifiability, statistics | `python3 identifiability_precompute.py --feats F --part kernels`, then `--part stimuli` | `results/identifiability/kernels_*.json`. The statistics are not committed | **see section 7** |
 | Identifiability, cells | `bash run_identifiability_queue.sh`, `run_identifiability_a3.sh`, `run_identifiability_a4.sh`, or `python3 identifiability_procedure.py ...` (README) | `results/identifiability/cells*/` | about 13 minutes per cell of 20 datasets. 91 minutes for a nested cell of 10 |
@@ -127,7 +141,7 @@ Run times are taken from the committed logs (4 cores). They are observations fro
 ### 6.1 Reproduced from committed intermediate files
 
 These checks start from the committed per-trial statistics, row files and cells. They were first run in an
-independent audit of commit `9df833d` on 2026-11-26. The column "2026-11-30" marks the checks repeated after
+audit of commit `9df833d` on 2026-11-26. The column "2026-11-30" marks the checks repeated after
 the scripts were made independent of their original filesystem location, in the environment of section 2 and
 in a copy of the tree at a different location. "byte" means the regenerated file is byte-identical to the
 committed one, "value" that the recomputed values equal the stored ones, "test" that the automated tests
@@ -147,15 +161,20 @@ repeat the check on every run, and "no" that the check rests on the earlier audi
 | Identifiability addendum A4 | `identifiability_merge_a4.py` re-run | identical | byte |
 | Decision rule applied in every cell | `supported` recomputed from the stored statistics, rates recomputed from `supported`, gamma compared with `calibration.json`, seeds compared with the seed rule | 0 mismatches over 141 cells | test |
 | Cycle-count summary, group-level Theory 3 summary | recomputed from the part files (these two summaries have no committed generator) | match | no |
-| Figure numbers and manuscript macros | `make_figures.py` then `make_numbers.py` re-run | `figure_numbers.json` (645 values), `docs/FIGURES.md` and `numbers.tex` (175 macros) | byte, test |
+| Figure numbers and manuscript macros | `make_figures.py` then `make_numbers.py` re-run | `figure_numbers.json` (645 values), `docs/FIGURES.md` and `numbers.tex` (175 macros) | byte. The tests cover `numbers.tex` only |
 | Pre-registration power tables | `calibration/power_q2.py` re-run with the stated arguments | JSON and log text identical (a simulation reproduced, not an EEG number) | byte |
 | Stage-2 refactor equivalence | per-trial statistics and scores of the seven unchanged stage-1 participants compared between the stage-1 and stage-2 files | maximum difference 1.3e-11 (per-trial), 3.4e-13 (scores), identical lambda choices | value |
 
-Figure images. Figures 1 and 6 regenerate pixel for pixel. Figures 2, 3, 4, 5 and 7 as committed were rendered
-on 2026-11-11. Their plotting code has not changed since and their numbers are identical, but a re-render in
-the environment of section 2 differs from the committed images in under 1 % of pixels, in regions of text, and
-figures 4 and 7 come out one pixel narrower. This is consistent with a difference in the rendering library
-between the two dates. It was not investigated further, and the committed images were left as they are.
+Figure images. The images were rendered with the Inter font, hinting off and a figure resolution of 200 dpi.
+These settings used to come from a machine-wide matplotlib configuration and are now set in the figure scripts.
+With them, the PNG files of figures 1 and 6 and both identifiability heat maps regenerate byte for byte, also
+on a machine without that configuration, provided the Inter font is installed. Without the font matplotlib
+falls back to DejaVu Sans: the numbers are unchanged and the images differ. The PNG files of figures 2, 3, 4, 5
+and 7 were last committed on 2026-11-11 (`9e0f343`). Their plotting code has not changed since and their
+numbers are identical, but a re-render differs from the committed images at the sub-pixel level: between
+0.5 % and 2 % of pixels differ at all, under 1 % by more than a tenth of the intensity range, and figures 4
+and 7 come out one pixel narrower. The cause was not established. The committed images were left as they are.
+The PDF files embed their creation time and are never byte-identical.
 
 The automated tests repeat most of this table on every run (section 8).
 
@@ -236,10 +255,10 @@ repository (`*.npz` is ignored).
   needs the original statistics. It has only ever run on the machine that produced them and is skipped
   elsewhere.
 
-**Routes to closing the gap**, both of which need the author's decision because the second changes results:
-recover the original `noise_shape.npz` and record how it was made, or correct `noise_shape()` and the file
-name, regenerate the statistics and the cells, and report any change to the map as a dated addendum to
-`docs/IDENTIFIABILITY_PLAN.md`. The function has deliberately not been changed here.
+**Two routes would close the gap.** Recover the original `noise_shape.npz` and record how it was made. Or
+correct `noise_shape()` and the file name, regenerate the statistics and the cells, and report any change to
+the map as a dated addendum to `docs/IDENTIFIABILITY_PLAN.md`. The second route changes results and would be a
+new analysis. The function is left as it ran.
 
 ## 8. Tests
 
@@ -255,8 +274,9 @@ No data are needed. About two seconds. 64 tests, of which 3 are skipped on a fre
 * `test_committed_results.py` (consistency): the committed summary files follow from the files they were built
   from, `numbers.tex` is what `make_numbers.py` writes, and the merge scripts no longer drop or overwrite
   parts of the record. A failure means a committed result, or the code between two results, has changed.
-* `test_identifiability_procedure.py`: the seed rule and summary statistics always run. Three tests re-run a
-  committed cell and are **skipped** when the sufficient statistics are absent. On a fresh clone the skip is
+* `test_identifiability_procedure.py`: the seed rule and summary statistics always run. Three tests need the
+  sufficient statistics and are **skipped** when they are absent: two re-run a committed cell and one
+  recomputes a component correlation. On a fresh clone the skip is
   expected, and it means "exact reproduction not checked here", not "passed".
 
 Passing tests show that the committed record is internally consistent and that the building blocks behave as
