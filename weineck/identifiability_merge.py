@@ -2,12 +2,16 @@
 """Identifiability map, stage 3: merge cells into weineck/results/identifiability.json, draw the heat maps
 (detection rate vs (held-out r, trials per tempo) per w, Weineck's operating point marked) and solve the
 headline W by linear interpolation of detection rate over w at the operating point (docs/IDENTIFIABILITY_PLAN.md).
+Re-running it rewrites the base keys only; the keys 'A3' and 'A4' added by identifiability_merge_a3.py and
+identifiability_merge_a4.py are kept as they are in the existing file.
 """
 import json, glob, os, re
 import numpy as np
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+plt.rcParams.update({'font.family': ['Inter', 'sans-serif', 'DejaVu Sans'], 'text.hinting': 'no_hinting', 'figure.dpi': 200})   # rendering settings of the committed images (see figures/make_figures.py)
+from paths import RESULTS, DOCS
 
-D = '/home/user/arspinet-rhythmic-entrainment/weineck/results/identifiability'; FIG = '/home/user/arspinet-rhythmic-entrainment/docs/figures'
+D = f'{RESULTS}/identifiability'; FIG = f'{DOCS}/figures'
 WS = [0.0, 0.1, 0.25, 0.5, 1.0]; RS = [0.02, 0.04, 0.08, 0.16]; NS = [20, 40, 80, 160]; TS = [4, 8, 12]; OP = (0.04, 40, 12)
 
 
@@ -38,6 +42,9 @@ def main():
     out['headline'] = head
     fp = [c for c in out['cells'] if c['kind'] == 'false_positive' and c['complete']]
     out['false_positive_summary'] = {'cells': len(fp), 'max_rate': max([c['rate'] for c in fp], default=None), 'cells_above_0.05': [(c['r_target'], c['trials_per_tempo'], c['training_tempi'], c['rate']) for c in fp if c['rate'] > 0.05]}
+    # keys written by the later merge stages (A3: identifiability_merge_a3.py, A4: identifiability_merge_a4.py) are carried over unchanged
+    if os.path.exists(f'{D}/../identifiability.json'):
+        prev = json.load(open(f'{D}/../identifiability.json')); out.update({k: v for k, v in prev.items() if k not in out})
     json.dump(out, open(f'{D}/../identifiability.json', 'w'), indent=1)
     # heat maps
     os.makedirs(FIG, exist_ok=True)

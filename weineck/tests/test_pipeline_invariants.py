@@ -3,7 +3,7 @@
 
   python3 -m unittest discover -s weineck/tests -v
 
-Added by the 2026-11-26 engineering audit (docs/FINAL_ENGINEERING_AUDIT.md). No test here reads EEG, audio, the
+Added on 2026-11-26 (verification record: docs/REPRODUCIBILITY.md). No test here reads EEG, audio, the
 released stimulus features or the external reservoir; every fixture is generated in the test from a fixed seed.
 The tests pin behaviour the committed results depend on. They do not change any method, threshold or seed:
 
@@ -299,5 +299,71 @@ class CommittedTheory3Rule(unittest.TestCase):
         np.testing.assert_allclose(sim.tempo_set(4), [1.0, 1.75, 2.5, 3.25, 4.0]); self.assertEqual(len(sim.tempo_set(8)), 9)
 
 
+class Paths(unittest.TestCase):
+    """paths.py only builds path strings: defaults are siblings of the repository, two environment variables move them."""
+
+    def reload(self, **env):
+        import importlib, paths
+        from unittest import mock
+        clean = {k: v for k, v in os.environ.items() if not k.startswith('ARSPINET_')}; clean.update(env)
+        with mock.patch.dict(os.environ, clean, clear=True): return importlib.reload(paths)
+
+    def tearDown(self):
+        import importlib, paths; importlib.reload(paths)
+
+    def test_defaults_are_siblings_of_the_repository(self):
+        p = self.reload(); repo = os.path.dirname(WEINECK); parent = os.path.dirname(repo)
+        self.assertEqual(p.REPO, repo); self.assertEqual(p.RESULTS, os.path.join(WEINECK, 'results')); self.assertEqual(p.DOCS, os.path.join(repo, 'docs'))
+        self.assertEqual(p.WEINECK_DATA, os.path.join(parent, 'data_local', 'weineck2022')); self.assertEqual(p.NMEDT_DATA, os.path.join(parent, 'data_local', 'nmedt'))
+        self.assertEqual(p.RESERVOIR_DIR, os.path.join(parent, 'dissoAdventureExperiments', 'chapter5Experiments'))
+
+    def test_environment_variables_are_honoured(self):
+        p = self.reload(ARSPINET_DATA_DIR='/somewhere/data', ARSPINET_RESERVOIR_DIR='/elsewhere/reservoir')
+        self.assertEqual(p.WEINECK_DATA, '/somewhere/data/weineck2022'); self.assertEqual(p.NMEDT_DATA, '/somewhere/data/nmedt'); self.assertEqual(p.RESERVOIR_DIR, '/elsewhere/reservoir')
+        self.assertEqual(p.RESULTS, os.path.join(WEINECK, 'results'))                 # outputs stay inside the repository
+
+    def test_no_machine_specific_path_is_left_in_the_code(self):
+        import glob, re
+        repo = os.path.dirname(WEINECK); bad = []
+        for pat in ('weineck/*.py', 'weineck/*.sh', 'weineck/figures/*.py', 'pilot/*.py', 'calibration/*.py'):
+            for f in glob.glob(os.path.join(repo, pat)):
+                with open(f) as fh: bad += [f for line in fh if re.search(r"""['"=]/(home|tmp|Users)/""", line)]
+        self.assertEqual(bad, [])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
+
+
+class NoiseShape(unittest.TestCase):
+    """The pooled residual noise shape of the identifiability precompute step (synthetic residuals)."""
+
+    @classmethod
+    def setUpClass(cls):
+        import identifiability_precompute as pc
+        cls.pc = pc; rng = np.random.RandomState(3)
+        cls.long = [rng.randn(n) for n in (600, 900, 1500, 2000)]; cls.short = [rng.randn(n) for n in (300, 467)]
+
+    def reference(self, trials):
+        """the formula as written before the correction, applied to trials that all have 512 samples or more"""
+        from scipy.signal import welch
+        from scipy.ndimage import median_filter
+        acc = [np.log(welch(r, fs=64.0, nperseg=512, noverlap=256)[1] + 1e-30) for r in trials]
+        m = median_filter(np.exp(np.mean(acc, 0)), size=9, mode='nearest'); return np.sqrt(m / m.mean())
+
+    def test_unchanged_when_every_trial_is_long_enough(self):
+        fr, shape = self.pc.noise_shape(self.long)
+        np.testing.assert_array_equal(shape, self.reference(self.long)); self.assertEqual(len(fr), 257); self.assertEqual(fr[-1], 32.0)
+
+    def test_short_trials_are_left_out_instead_of_failing(self):
+        _, shape = self.pc.noise_shape(self.long + self.short)
+        np.testing.assert_array_equal(shape, self.reference(self.long))
+        self.assertEqual(self.pc.noise_logspectrum(self.long + self.short)[2], len(self.long))
+
+    def test_parts_combine_to_the_pooled_shape(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            for name, trials in (('a', self.long[:1] + self.short), ('b', self.long[1:])):
+                fr, logmean, n = self.pc.noise_logspectrum(trials); np.savez(os.path.join(d, f'noise_shape_{name}.npz'), fr=fr, logmean=logmean, n=n)
+            _, shape, n = self.pc.combine_noise_parts([os.path.join(d, f'noise_shape_{x}.npz') for x in 'ab'])
+        np.testing.assert_allclose(shape, self.reference(self.long), rtol=1e-12); self.assertEqual(n, len(self.long))

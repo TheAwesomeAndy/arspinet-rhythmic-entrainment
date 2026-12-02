@@ -1,9 +1,10 @@
 # Framing: the question is the contribution
 
-Updated 2026-11-16 (TNSRE submission pass; stage 2 in `docs/STAGE2_RESULTS.md`). Evidence labels: **measured**
-(real data), **simulated** (synthetic drives or Monte-Carlo), **literature**.
+Updated 2026-11-16 (stage 2 in `docs/STAGE2_RESULTS.md`). Editorial revision 2026-11-30: status items brought up
+to date, no result changed. Evidence labels: **measured** (real data), **simulated** (synthetic drives or
+Monte-Carlo), **literature**.
 
-Working title (v2):
+Working title:
 **What can scalp EEG tell us about neural entrainment to music? A pre-registered,
 instrument-calibrated test of beat-locking beyond a linear encoding model**
 
@@ -32,10 +33,12 @@ addendum A1) was designed to be informative whichever way it came out; it has no
    roughly a 4 % amplitude component. **This is a statement about the linear model, not
    about oscillators**: the TRF predicts single trials at r ~ 0.04 and removes about a
    quarter of the drive's beat-locking effect (delta 0.317 -> 0.228), so underfitting of a
-   stimulus-locked response at single-listen SNR is the parsimonious account until the
-   underfitting check (Publication plan, item 1) says otherwise. Envelope and squared
+   stimulus-locked response at single-listen SNR was the parsimonious account when stage 2 was
+   read. The exploratory underfitting check has since excluded it (item 7). Envelope and squared
    statistics on the residual are null: what survives is phase-coherent power at the beat
-   and its octave, not amplitude modulation.
+   and its octave, not amplitude modulation. (The IAAFT decomposition in item 9 refines this reading: about
+   two thirds of the residual effect is retained by surrogates that keep only the amplitude spectrum, so
+   "phase-coherent" applies to the smaller, phase-dependent part.)
 2. **H1 and H3: the reservoir is equivalent to the linear statistic** (measured). On the
    drive, delta(reservoir unit-PC1) - delta(linear) = -0.005, TOST within +-0.10 passes; on
    the residual the same, -0.001. The reservoir exceeds the envelope and square statistics
@@ -59,8 +62,8 @@ addendum A1) was designed to be informative whichever way it came out; it has no
    nominal rate (0.00-0.04, simulated). The rejected nulls are recorded in the
    pre-registration.
 5. **What single-listen data can see** (measured, NMED-T): beat tagging detectable in 5-90 %
-   of single listens depending on the song, mostly at metrical subdivisions. We found no
-   published single-listen tagging table for NMED-T; if one exists we will cite it.
+   of single listens depending on the song, mostly at metrical subdivisions. No published
+   single-listen tagging table for NMED-T was located in the searches recorded in `docs/lit_datasets.md`.
 6. **The instrument, characterised** (simulated and measured): gain 1.42-1.44 flat over
    1-4 Hz, zero measurable group delay, firing rate 0.126-0.128 on every drive,
    weight-shuffled control indistinguishable. The canonical reservoir's linear readout is a
@@ -79,7 +82,7 @@ addendum A1) was designed to be informative whichever way it came out; it has no
    3/34 participants positive; group-level -0.002), and there is no preferred-rate effect. The
    recovery and false-positive worlds behaved as required before the real data were touched.
 9. **Robustness grid: no row flipped** (`docs/ROBUSTNESS_RESULTS.md`). Audit: the H2 statistic is
-   the tagging of the TRF residual and never touches the reservoir, so the seed, rho and tau rows
+   the tagging of the TRF residual and never touches the reservoir, so the seed, rho and beta (leak, tau) rows
    are identical by construction and are labelled so; the reservoir-sensitive quantities are the
    H1/H3 equivalence and R minus Rs, which also held. The IAAFT decomposition splits the residual
    effect into a spectral part the surrogates keep (0.156) and a phase-dependent part they destroy
@@ -128,12 +131,12 @@ addendum A1) was designed to be informative whichever way it came out; it has no
     can and cannot decide at single-listen SNR, including how much of the answer rides on the regularisation of
     the comparison model.
 
-## Interpretability as the lens (planned)
+## Interpretability as the lens (planned, not carried out)
 
 Per-unit analyses (which units carry the beat, at which harmonics, stable across tempi and
-seeds) are secondary and pre-registered. Honest scope: all units share one leak (beta =
-0.05), so "timescale" means integration set by the recurrent weights; the beta sweep in the
-publication plan (item 3) makes integration time an explicit factor.
+seeds) were planned as secondary analyses and have not been run. Scope: all units share one leak
+(beta = 0.05), so "timescale" means integration set by the recurrent weights. The beta rows of the
+robustness grid (item 3 of the programme below) make integration time an explicit factor.
 
 ## The bridge to the larger question (discussion, flagged as perspective)
 
@@ -144,11 +147,10 @@ must be sought elsewhere: prediction and timing expectation, motor simulation, a
 This is a discussion point and a bridge to the author's longer-term interest in rhythmic
 practice and absorptive states; it is not a result of this study and is written as such.
 
-## Publication plan
+## Analysis programme after stage 2, and its status
 
-Target: **IEEE Transactions on Neural Systems and Rehabilitation Engineering (TNSRE)**, as an
-instrument-calibration and measurement-validity paper. Second choice: **IEEE Transactions on
-Cognitive and Developmental Systems**. Must-adds before submission, in order:
+The study is written up as an instrument-calibration and measurement-validity paper. The analyses that
+the stage-2 result made necessary, in the order they were set:
 
 1. **Underfitting check** (DONE, `docs/UNDERFIT_CHECK.md`; exploratory, labelled as such): (A) a group-level pooled TRF,
    leave-one-participant-out, same features and lags, with the Q2 residual statistic rerun;
@@ -159,20 +161,21 @@ Cognitive and Developmental Systems**. Must-adds before submission, in order:
    a linear-world residual delta comparable to 0.228 means H2 is explained by underfitting;
    a linear-world delta near zero against the real 0.228 means the residual is structure the
    linear model misses.
-2. **Held-out-tempo superposition test** (DONE as Theory 3, `docs/THEORY3_RESULTS.md`; identifiability map in progress), plus a cycle-count control on the tempo curve (DONE, `docs/CYCLE_COUNT_CONTROL.md`: the rise does not survive)
+2. **Held-out-tempo superposition test** (DONE as Theory 3, `docs/THEORY3_RESULTS.md`; identifiability map DONE, item 11 above and `docs/IDENTIFIABILITY_RESULTS.md`), plus a cycle-count control on the tempo curve (DONE, `docs/CYCLE_COUNT_CONTROL.md`: the rise does not survive)
    (the number of beat cycles per trial rises with tempo and could drive the rising tagging
    curve on its own).
-3. **Pre-registered robustness rows** (DONE, `docs/ROBUSTNESS_RESULTS.md`, no row flipped): seeds 7 and 99; rho in {0, 0.3, 1.2}; spectral-flux-
+3. **Robustness rows** (DONE, `docs/ROBUSTNESS_RESULTS.md`, no row flipped; eight of the eleven rows are named in the frozen plan as robustness rows without hypothesis tests, the beta rows were added, and the whole grid is reported as exploratory): seeds 7 and 99; rho in {0, 0.3, 1.2}; spectral-flux-
    only TRF; 0-600 ms lags; IAAFT surrogate of the residual; plus a beta / integration-time
    sweep (about 78, 390 and 980 ms).
-4. **A TNSRE-style figure set** built from the existing results JSON: calibration curves
+4. **A figure set** (DONE, `docs/FIGURES.md`, `docs/figures/tnsre/`) built from the existing results JSON: calibration curves
    with the evoked-vs-oscillator indistinguishability panel; rejected nulls; NMED-T
    single-listen table; the 13-tempo curve, drive vs reservoir, with the cycle-count control; the identifiability heat map; the Q2 residual result with
    its inconclusive region and the underfitting check.
-5. **NMED-T generalization** of the Q2 pipeline (requires the ten tracks; alignment via the
-   60-s click grid).
+5. **NMED-T generalization** of the Q2 pipeline (NOT DONE; requires the ten tracks, which are not
+   distributed with the dataset, and alignment via the 60-s click grid). The NMED-T pilot in `pilot/`
+   predates the frozen plan and is exploratory.
 
-## What this contributes regardless of item 1's outcome
+## What the study contributes whichever way the underfitting check came out
 
 A pre-registered, calibrated test with its nulls validated and its rejected nulls recorded;
 a measured answer to whether a fixed spiking reservoir adds detection power over linear

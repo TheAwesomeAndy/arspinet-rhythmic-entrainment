@@ -4,9 +4,10 @@ EEG: 32 channels, average reference, band-pass 0.5-8 Hz, 64 Hz. Features: spec f
 import sys, json, numpy as np
 from scipy.signal import resample_poly, butter, sosfiltfilt
 from weineck_loader import load_participant
+from paths import WEINECK_DATA
 from mtrf import loo_prediction_r
 feats_path, subj = sys.argv[1], sys.argv[2]
-trials = load_participant('/home/user/data_local/weineck2022', subj, feats_path, trim_side='none', verbose=True)
+trials = load_participant(WEINECK_DATA, subj, feats_path, trim_side='none', verbose=True)
 fs_eeg = 256.0; fs = 64.0; sos = butter(4, [0.5, 8.0], btype='band', fs=fs_eeg, output='sos')
 res = {}
 for delta in (1.0, 0.0):

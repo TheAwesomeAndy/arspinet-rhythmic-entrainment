@@ -6,9 +6,10 @@ and z at 100/150/200 ms. The correct delta gives an auditory-like peak at 100-20
 import sys, json, numpy as np
 from scipy.signal import resample_poly, correlate, butter, sosfiltfilt
 from weineck_loader import load_participant
+from paths import WEINECK_DATA
 FC=['Fz','FC1','FC2','Cz','F3','F4','C3','C4']
 feats_path=sys.argv[1]; subj=sys.argv[2] if len(sys.argv)>2 else '10'
-trials=load_participant('/home/user/data_local/weineck2022', subj, feats_path, trim_side='none', verbose=True)
+trials=load_participant(WEINECK_DATA, subj, feats_path, trim_side='none', verbose=True)
 fs=256.0; sos=butter(4,[0.5,8.0],btype='band',fs=fs,output='sos')
 def xc(a,b,lo=-0.5,hi=1.0):
     a=(a-a.mean())/(a.std()+1e-12); b=(b-b.mean())/(b.std()+1e-12)

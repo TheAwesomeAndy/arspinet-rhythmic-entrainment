@@ -7,6 +7,12 @@ on thread oversubscription; the refactor reproduces stage-1 output to 1e-14, see
 Outputs: `weineck/results/q2_residual_stage2_{chunk1,chunk2,chunk3,merged}.json`,
 `tempo_curve_stage2.{json,log}`.
 
+> **Correction (note added 2026-11-30).** The tolerance "1e-14" stated above is tighter than the committed files
+> support. Comparing the stage-1 file with the stage-2 chunks for the seven participants whose data did not
+> change between the stages gives a maximum difference of 1.3e-11 on the stored per-trial statistics and
+> 3.4e-13 on the participant scores, with identical lambda choices in every trial. No verdict is affected. The
+> original sentence is left as written.
+
 Data: all 34 participants of Weineck, Wen & Henry (2022); one-to-one trials 75-110 per
 participant (subj 18 now 89 with its fourth block, fetched for completeness); no participant
 below the 40-trial minimum; no exclusions. Held-out TRF prediction r at fronto-central
@@ -45,6 +51,12 @@ channels 0.015-0.079 (median ~0.036).
    encoding model predicts. It is phase-coherent power at the beat and its octave: the
    envelope and squared-signal statistics, which respond to amplitude modulation, see
    nothing.
+
+   > **Refined (note added 2026-11-30).** The exploratory IAAFT decomposition (`docs/ROBUSTNESS_RESULTS.md`, run
+   > 2026-11-09 to 2026-11-10) splits the residual effect of 0.228 into a part retained by surrogates that keep
+   > only the amplitude spectrum (median 0.156) and a phase-dependent part (median 0.045). "Phase-coherent"
+   > therefore describes the smaller part. The envelope and squared-signal statistics remain null. The text of
+   > this item is left unchanged as the stage-2 reading.
 2. The linear model explains very little single-trial variance (r ~ 0.04) and removes only
    about a quarter of the drive's beat-locking effect (delta 0.317 -> 0.228). The
    parsimonious account of H2 is therefore **underfitting of a stimulus-locked response at

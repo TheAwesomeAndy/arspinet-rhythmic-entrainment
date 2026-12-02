@@ -1,14 +1,18 @@
-# Pending manuscript edits for the TNSRE submission pass (2026-11-16)
+# Passages of the revised manuscript that differ from `main.tex` (2026-11-16)
 
-The 11-page rewrite of `main.tex` is not in this repository yet (origin/main still holds the 6-page skeleton), so
-the text edits of the submission pass are staged here, ready to apply. Everything that does not depend on the
-rewrite's text is already committed: the macros (`\NumTierBVar`, `\NumTierBVarPct`, `\NumGainLo`, `\NumGainHi`,
-`\NumNmedtSongs`, `\NumNmedtDiff`), the Proposition 2 references, FRAMING, the identifiability entry point and its
-regression test, CITATION.cff, the cover letter and `new_refs_to_verify.md`. Delete this file once applied.
+The manuscript source in this folder (`main.tex`) is a six-page draft. A longer revision of the text exists
+outside the repository. The passages below were written for that revision and are kept here because they carry
+statements, and macros, that the six-page draft does not: the separated simulation claims in the abstract, the
+NMED-T sentence, the bound on structure a Hopf bank can express, the variance-share definition, Propositions 1
+and 2 as they are framed, the description of the identifiability procedure, and the ethics statement of the
+original study. Everything that does not depend on the revised text is already in the repository: the macros
+(`\NumTierBVar`, `\NumTierBVarPct`, `\NumGainLo`, `\NumGainHi`, `\NumNmedtSongs`, `\NumNmedtDiff`), the
+references for Proposition 2, `docs/FRAMING.md`, and the identifiability entry point with its regression test.
+`docs/TRACEABILITY.md`, section 6, maps these passages to their sources.
 
 Every number below is a macro from `numbers.tex`.
 
-## A1. Abstract (replaces the whole abstract)
+## A1. Abstract
 
 ```latex
 Whether beat-locked EEG reflects entrained oscillators or summed evoked responses is often argued from
@@ -32,13 +36,12 @@ calibrated identifiability procedure for encoding-model tests of entrainment.
 
 The two simulation claims are now separate sentences: 0.89 is the full committed rule with the committed lambda
 pair, and 59 % is criterion 1 alone under nested lambda (the largest W80 across worlds). Both variance shares
-account for the measured evoked-oscillator correlation (submission pass part 2). 249 words with each macro
-counted as one word (limit 250).
+account for the measured evoked-oscillator correlation.
 
 ## A2. NMED-T (contributions list, Sec. IV-C, Conclusion)
 
-Remove "within ±0.10 on this and a second dataset" wherever it appears. The NMED-T analysis is an exploratory
-pilot that predates the pre-registration and has no TOST. Use:
+The six-page draft does not mention NMED-T. The revision does, with this wording and no equivalence claim: the
+NMED-T analysis is an exploratory pilot that predates the frozen plan and has no equivalence test.
 
 * contributions / Conclusion: `... and it tracked it song by song on a second dataset (NMED-T, \Expl).`
 * Sec. IV-C:
@@ -49,9 +52,9 @@ reservoir readout tracked the linear statistic song by song: paired differences 
 fraction stayed within $\pm$\NumNmedtDiff over \NumNmedtSongs songs.
 ```
 
-## B3. Tier (b) bound (Results, Discussion, Fig. 6 caption; FRAMING already done)
+## B3. Tier (b) bound (Results, Discussion, Fig. 6 caption)
 
-Results (replaces the "real data exclude ... oscillatory structure beyond the TRF" sentence):
+Results, in place of the draft's sentence "the real data exclude ... oscillatory structure beyond the TRF":
 
 ```latex
 \Expl Placement of the real data: criterion~1 itself failed (median $\Delta r$ \NumRealDelta, \NumRealPos/\NumNTwo
@@ -65,13 +68,13 @@ linear oscillator bank: this bounds what a Hopf bank can express, not Hopf-speci
 exclusion.
 ```
 
-Discussion and Fig. 6 caption: replace "oscillatory structure beyond the TRF" with "structure a Hopf bank can
-express beyond the TRF", and add "(about \NumTierBVarRhoPct\% of the variance, median over participants, accounting
-for the measured correlation; a weak exclusion)" after the bound. Wherever the 0.89 headline is given a variance
-share, use "about \NumWAVarRhoPct\% of its variance (median over participants, accounting for the measured
+Discussion and Fig. 6 caption: "structure a Hopf bank can express beyond the TRF" stands in place of
+"oscillatory structure beyond the TRF", followed by "(about \NumTierBVarRhoPct\% of the variance, median over participants, accounting
+for the measured correlation; a weak exclusion)". Wherever the 0.89 result is given a variance
+share, it reads "about \NumWAVarRhoPct\% of its variance (median over participants, accounting for the measured
 correlation)" in place of \NumWAVar\%.
 
-Variance share (submission pass part 2): share = $w^2/(w^2+(1-w)^2+2w(1-w)\rho)$ for unit-sd evoked and oscillator
+Variance share: share = $w^2/(w^2+(1-w)^2+2w(1-w)\rho)$ for unit-sd evoked and oscillator
 components with correlation $\rho$, measured per participant over the simulation pool
 (`identifiability_procedure.py --rho-report`, `results/identifiability/component_correlation.json`). Median
 $|\rho|$ = \NumRhoMed > 0.1, so the correlated form is used. The uncorrelated values (\NumWAVar\%,
@@ -97,7 +100,7 @@ The real augmented-minus-TRF $\Delta r$ (\NumRealDelta) is more negative than in
 optimistic, and the bound is not guaranteed to be conservative.
 ```
 
-## C5. Proposition 1 (replaces "Proposition 1 predicts ...")
+## C5. Proposition 1
 
 ```latex
 The reservoir's measured beat-band transfer was flat (gain \NumGainLo--\NumGainHi, zero delay), so by
@@ -139,31 +142,18 @@ PMC9467512, doi:10.7554/eLife.75515.)
 
 ```latex
 The original study was approved by the Ethics Council of the Max Planck Society (Application No.\ 2019\_04) in
-compliance with the Declaration of Helsinki, and all participants gave written informed consent
+compliance with the Declaration of Helsinki, and all participants gave informed consent
 \cite{weineck2022neural}.
 ```
 
-("written" is not in their text; drop it if you want the sentence to stay strictly within what they state.)
-
-## E9. Draft markers
-
-Replace the `\thanks` text with:
-
-```latex
-\thanks{Manuscript received XXXX XX, 2026.% TODO: submission date
- This work was supported in part by XXXX.% TODO: funding
-}
-```
-
-The visible text then follows the IEEE template's "XXXX" placeholder style, and the TODOs sit in LaTeX comments, so
-none is visible in the PDF. Remove "(draft)" from `\markboth`. Leave the affiliation, email and acknowledgments
-as they are. The full list of removed markers is in the pass summary once applied to the rewrite.
+(The source says "signed the informed consent". The passage does not add "written".)
 
 ## E10. Code availability
 
 ```latex
-Code, aggregate results, the pre-registration and every analysis plan:
-\url{https://github.com/TheAwesomeAndy/arspinet-rhythmic-entrainment}, release \texttt{v1.0-tnsre-submission},
-archived at Zenodo, doi:10.5281/zenodo.XXXXXXX. Every number in this manuscript is generated from the results files
-by \texttt{make\_numbers.py}.
+Code, derived results, the frozen analysis plan and every later plan:
+\url{https://github.com/TheAwesomeAndy/arspinet-rhythmic-entrainment}. Every number in this manuscript is
+generated from the results files by \texttt{make\_numbers.py}.
 ```
+
+The statement will name the release tag and the archive DOI once they exist.

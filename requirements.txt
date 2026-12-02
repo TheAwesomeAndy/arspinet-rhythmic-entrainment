@@ -1,0 +1,12 @@
+# Python environment for the EEG study (weineck/, pilot/, calibration/, docs/manuscript/). Python 3.13.
+#
+# These exact versions are verified to reproduce the committed merge outputs, the figure numbers and
+# docs/manuscript/numbers.tex bit for bit from the committed results files (docs/REPRODUCIBILITY.md).
+# The versions used for the original runs on the raw data are not recorded beyond Python 3.13 and numpy 2.x.
+# The audio extension has its own requirements file (extensions/rhythm_preserving_audio/).
+numpy==2.5.5
+scipy==1.18.1
+mne==1.13.2           # BrainVision reader (weineck/weineck_loader.py): raw-data runs; in the tests, import and synthetic fixtures only
+matplotlib==3.11.2    # figures, identifiability merges
+threadpoolctl==3.8.0  # single-threaded BLAS for the identifiability procedure and its test
+h5py==3.16.0          # NMED-T files (pilot/ only); not exercised by any verification run

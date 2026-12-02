@@ -1,13 +1,15 @@
 # Neural entrainment vs. superposition of evoked responses to rhythmic auditory input (2011–2026): state of the art, diagnostic tests, and novelty assessment
 
-Prepared 2026-11-08. Sources were located with Consensus, PubMed (metadata records; DOIs given inline per PubMed terms), alphaXiv, and web search/fetch of open-access full texts (PMC). Items not confirmed by a tool are marked **[unverified]**. Numbers quoted from papers were read from the full text where noted (Damsma 2025, Doelling 2019, Novembre & Iannetti 2018, Rajendran & Schnupp 2019, Doelling & Assaneo 2021, Zoefel et al. 2018, Keitel et al. 2014, Lenc et al. 2018 reply); otherwise from abstracts.
+*Working literature notes compiled during study design (2026-11-08). They record what was located and how each item was verified; entries marked as unverified have not been checked against the primary source. They are not a systematic review. Bibliographic details should be confirmed against the DOI record before citation.*
 
-Corrections to the citation list in the brief (all verified via PubMed/web):
-- Lenc, Keller, Varlet & Nozaradan 2018 is **PNAS** 115:8221 (not Sci Adv). The 2019 exchange with Rajendran & Schnupp is also in PNAS (not Frontiers). The "2023 periodicity-tagging critique" by Lenc et al. appears to be the autocorrelation/self-similarity methods paper, published in **Eur J Neurosci 2025** (bioRxiv earlier).
+Prepared 2026-11-08. Sources were located with Consensus, PubMed (metadata records; DOIs given inline per PubMed terms), alphaXiv, and web search/fetch of open-access full texts (PMC). Items not confirmed in one of these sources are marked **[unverified]**. Numbers quoted from papers were read from the full text where noted (Damsma 2025, Doelling 2019, Novembre & Iannetti 2018, Rajendran & Schnupp 2019, Doelling & Assaneo 2021, Zoefel et al. 2018, Keitel et al. 2014, Lenc et al. 2018 reply); otherwise from abstracts.
+
+Bibliographic corrections established during verification (all verified via PubMed/web):
+- Lenc, Keller, Varlet & Nozaradan 2018 is **PNAS** 115:8221 (not Sci Adv). The 2019 exchange with Rajendran & Schnupp is also in PNAS (not Frontiers). The periodicity-tagging critique by Lenc et al. (initially listed as 2023) appears to be the autocorrelation/self-similarity methods paper, published in **Eur J Neurosci 2025** (bioRxiv earlier).
 - Zalta, Large, Schön & Morillon 2024 is **Science Advances** (not Nat Commun). Zalta, Petkoski & Morillon 2020 is the Nat Commun paper (behavioral, "Natural rhythms of periodic temporal attention").
 - Doelling et al. 2019 used a **Wilson–Cowan** E/I oscillator (not Stuart–Landau); Doelling & Assaneo 2021 used Stuart–Landau for their cautionary simulations.
 - van Bree et al. "Sustained neural rhythms..." is PLoS Biol **2021** (online 2020).
-- Kaneshiro et al. 2020 (NeuroImage) used N=48 and intact/measure-shuffled/reversed/phase-scrambled songs; I could not confirm that it is the NMED-T dataset (NMED-T is Losorelli et al., ISMIR 2017, N=20, 10 songs, 55–150 bpm per a secondary source).
+- Kaneshiro et al. 2020 (NeuroImage) used N=48 and intact/measure-shuffled/reversed/phase-scrambled songs; it could not be confirmed that it is the NMED-T dataset (NMED-T is Losorelli et al., ISMIR 2017, N=20, 10 songs, 55–150 bpm per a secondary source).
 - Rajendran, Harper & Schnupp 2020 is R Soc Open Sci (rat A1 firing rates; STRF model), not a dynamical-systems theory paper.
 
 ---
@@ -120,10 +122,10 @@ Verdict codes: **CORE** = must cite and engage; **SUPPORT** = cite; **CONTEXT** 
 | Drennan & Lalor 2019, eNeuro (Consensus record) | Amplitude-binned mTRF captures amplitude-dependent latency/morphology changes—a *nonlinear evoked* improvement. | CORE for the baseline family |
 | Keshishian et al. 2020, eLife [DOI](https://doi.org/10.7554/eLife.53445); Mischler et al. 2022 NeuroImage [DOI](https://doi.org/10.1016/j.neuroimage.2022.119819) | DNN encoding models quantify nonlinearity beyond STRF in iEEG; locally linear interpretation. | CORE (how "beyond linear" is operationalised in the field) |
 | Bellier et al. 2023, PLoS Biol (Consensus record) | Nonlinear decoding reconstructs a Pink Floyd song from iEEG; rhythm-tuned STG subregion. | SUPPORT |
-| Puffay et al. 2023, J Neural Eng [DOI](https://doi.org/10.1088/1741-2552/ace73f) | Review of DNN EEG–speech models; pitfalls: biased CV, leakage, over-parameterisation. | CORE (reviewer checklist) |
+| Puffay et al. 2023, J Neural Eng [DOI](https://doi.org/10.1088/1741-2552/ace73f) | Review of DNN EEG–speech models; pitfalls: biased CV, leakage, over-parameterisation. | CORE (methodological checklist) |
 | Sturm et al. 2015 PLoS ONE (Consensus record) | Regression-derived onset ERP from ongoing EEG for full-length music; cortico-acoustic correlation. | CONTEXT |
 
-### 1.8 Reservoir / spiking networks and EEG (closest matches to Q3)
+### 1.8 Reservoir / spiking networks and EEG (closest matches to the question of Section 3)
 
 | Paper | Claim | Verdict |
 |---|---|---|
@@ -134,7 +136,7 @@ Verdict codes: **CORE** = must cite and engage; **SUPPORT** = cite; **CONTEXT** 
 | Wang et al. 2020, Sci Rep "apparent latency from phase coherence" (Consensus record) | In ASSR research, the phase-vs-frequency slope is routinely used to estimate *latencies* of (nonlinear) subsystems. | CORE for test (a): the same observable is standardly read as a latency, not as evidence of an oscillator |
 | Faghihi 2022; Cai 2023/2024/2025 (Consensus records) | SNNs for EEG auditory attention decoding. | CONTEXT (classification only; no mechanism test) |
 
-**Not found by any tool**: a study that drives a fixed reservoir/LSM/ESN with EEG/MEG specifically to test whether the residual of a linear TRF contains stimulus-locked (beat-locked) structure, in music or speech. The nearest are HeteroRC (decoding, not entrainment), Keshishian/Mischler (DNN vs STRF in iEEG), and Zhigalov 2021 (TRF-recovered resonance).
+**Not found in the searches described above**: a study that drives a fixed reservoir/LSM/ESN with EEG/MEG specifically to test whether the residual of a linear TRF contains stimulus-locked (beat-locked) structure, in music or speech. The nearest are HeteroRC (decoding, not entrainment), Keshishian/Mischler (DNN vs STRF in iEEG), and Zhigalov 2021 (TRF-recovered resonance).
 
 ---
 
@@ -162,20 +164,20 @@ Verdict codes: **CORE** = must cite and engage; **SUPPORT** = cite; **CONTEXT** 
 - **Reservoirs/SNNs fed with EEG**: HeteroRC (Lu et al. 2026, bioRxiv) is the closest: a heterogeneous reservoir on raw EEG that decodes non-phase-locked features that linear decoders miss. Ioannides et al. 2021 trained spiking RNNs to reproduce EEG. Kotz et al. 2026 (bioRxiv) use SNNs as *models of* entrainment (stimulus in, spikes out), not as readouts of EEG. Many SNN/LSM papers classify EEG (attention, emotion, motor) but test no mechanism.
 - **Volterra/second-order**: Only classical auditory-system Volterra/Wiener work (Eggermont 1993; Shi & Hecox 1991 m-pulse BAER) and the ASSR "apparent latency from phase coherence" method (Wang et al. 2020) surfaced; no Volterra-residual test for beat entrainment in EEG was found.
 
-Bottom line: nobody appears to have published the specific "fit TRF → phase-randomise residual → nonlinear readout → compare" pipeline for beat EEG. That gap exists partly because the field already knows the test cannot separate oscillators from nonlinear evoked responses (Section 2b).
+Bottom line: no published instance of the specific "fit TRF → phase-randomise residual → nonlinear readout → compare" pipeline for beat EEG was found in the searches described above. That gap exists partly because the field already knows the test cannot separate oscillators from nonlinear evoked responses (Section 2b).
 
 ---
 
-## 4. What is the open, publishable question (2025–2026)?
+## 4. What is the open question (2025–2026)?
 
 Consensus across camps (Doelling & Assaneo 2021; Haegens & Zion Golumbic 2018; Zoefel 2018; Duecker 2024; Damsma 2025): stop asking "oscillation or not" and compare explicit, falsifiable models on the same data with an evoked model as baseline. Within that frame the live questions are:
 
-1. **Which evoked model is sufficient?** Damsma 2025 shows a *fixed-kernel* evoked model mimics tempo-selective enhancement but under-predicts phase concentration (0.23 vs 0.41). The open question is whether an evoked model with adaptation/refractoriness/IOI-dependent amplitude and amplitude-dependent latency (Rajendran 2017 adaptation; Drennan & Lalor 2019) closes that gap, or whether a term with phase memory (oscillator/GFNN/Bayesian phase inference) is required. Nobody has fit both families to naturalistic music EEG.
+1. **Which evoked model is sufficient?** Damsma 2025 shows a *fixed-kernel* evoked model mimics tempo-selective enhancement but under-predicts phase concentration (0.23 vs 0.41). The open question is whether an evoked model with adaptation/refractoriness/IOI-dependent amplitude and amplitude-dependent latency (Rajendran 2017 adaptation; Drennan & Lalor 2019) closes that gap, or whether a term with phase memory (oscillator/GFNN/Bayesian phase inference) is required. No fit of both families to naturalistic music EEG was found in the searches described above.
 2. **Context dependence and prediction**: hysteresis (Lenc 2020), silent-beat/omission responses (Tal 2017; Di Liberto 2021; Bouwer 2023), and tempo-flexible phase are the phenomena a fixed-kernel model cannot produce. A contribution shows which of these survive a strong adaptive-evoked baseline.
 3. **Measurement validity**: phase-sensitive beat-locking metrics (Rajendran & Schnupp 2019; Lenc 2025 autocorrelation), stimulus-signal controls (López-Madrona 2026), and replication at scale (Nave 2025, N=152 null). A new metric must be validated on simulated oscillator vs evoked twins before use on data.
 4. **Naturalistic music specifically**: tracking is weaker than for speech (Zuk 2021), spectral flux beats envelope (Weineck 2022), and beat-frequency coherence does not explain time-domain ISC (Kaneshiro 2020). Whether any beat-locked component in real music EEG exceeds a well-specified linear+adaptive evoked model is open.
 
-What reviewers at J Neurosci / NeuroImage / PLoS Comp Biol / eLife / JoCN would call a contribution vs a rehash:
+What would count as a contribution to this literature vs a rehash of existing results:
 
 - Contribution: explicit model comparison (oscillator family vs rich evoked family) with cross-validated predictive accuracy on naturalistic music; metrics validated on synthetic twins; stimulus-level controls; behavioural anchoring (tapping); preregistration or multi-dataset replication; a demonstrated result that a *specific* oscillator property (eigenfrequency, intermittency, tempo-flexible phase memory) is required.
 - Rehash: another frequency-tagging or PCM result interpreted as "entrainment"; "beyond linear" claims resting on a single ridge-regression TRF; tempo-selective enhancement; offset-persistence without a filter-ringing control; a new nonlinear readout without showing it beats trivial nonlinear statistics (ITPC/PLV of the residual at the beat frequency).
@@ -186,32 +188,32 @@ What reviewers at J Neurosci / NeuroImage / PLoS Comp Biol / eLife / JoCN would 
 
 Proposal: drive a fixed 256-neuron LIF reservoir (ARSPI-Net) with (a) real NMED-T EEG and (b) an "evoked twin" = cross-validated forward mTRF prediction + phase-randomised residual; compare the beat-phase modulation index of reservoir spiking and the phase-lag-vs-tempo slope across 10 songs/tempi; claim "beat-locked structure beyond linear superposition" if real > twin.
 
-### 5.1 What is genuinely new (not found in the literature)
+### 5.1 What appears to be new (not found in the searches described above)
 - A **surrogate that preserves the exact cross-validated linear prediction while destroying all stimulus-locked structure in the residual** (phase randomisation of the residual), applied to naturalistic music EEG. Capilla 2011, Doelling 2019 and Damsma 2025 built evoked twins but compared summary statistics, not residuals, and none used phase-randomised residual surrogates.
 - Using a **fixed spiking reservoir as a nonlinear readout of EEG** in an entrainment question. Only HeteroRC (2026 preprint, decoding) is close.
 - Applying any of this to **NMED-T** (10 songs, 55–150 bpm, tapping available). Weineck 2022 and Kaneshiro 2020 did TRF/RCA on naturalistic music but not a residual test.
 
 ### 5.2 What is already done
-- Evoked-twin baselines by kernel convolution: Capilla 2011 (visual), Doelling 2019 (MEG music), Damsma 2025 (EEG rhythms, mTRF kernel). The concept is established; your variant differs only in the surrogate.
+- Evoked-twin baselines by kernel convolution: Capilla 2011 (visual), Doelling 2019 (MEG music), Damsma 2025 (EEG rhythms, mTRF kernel). The concept is established; the proposed variant differs only in the surrogate.
 - Phase-lag-vs-tempo / phase concentration across tempi: Doelling 2019 (6 rates, factor 8 range) and Damsma 2025 (5 tempi, factor 4). Ten songs spanning 55–150 bpm give a factor <3 range with song-specific confounds (instrumentation, spectral flux, familiarity, lyrics), i.e., a weaker version of a test that has already produced opposite verdicts in two labs.
 - Tempo-dependence of linear beat tracking in naturalistic music: Weineck 2022 (strongest at 1–2 Hz; spectral flux > envelope).
 - Beat-related frequency-domain structure in naturalistic music with RCA: Kaneshiro 2020.
 - Nonlinear-vs-linear encoding gains: Keshishian 2020, Mischler 2022, Bellier 2023 (iEEG), with the methodological warnings of Puffay 2023.
 
-### 5.3 What is known or likely to be non-diagnostic (be blunt)
-1. **"Beyond linear superposition" ≠ "not evoked".** Doelling & Assaneo 2021: "a leaky integrate-and-fire model is both an oscillator and a model of evoked responses." Rajendran 2017/2020 show adaptation and STRFs (nonlinear evoked) produce beat emphasis. Residual beat-locking after a linear TRF is evidence against *linear* superposition only, and the field moved past linear superposition as the null after Tal 2017. If the manuscript claims entrainment, reviewers will reject; if it claims "nonlinear stimulus-locked structure", the result must be compared to a nonlinear evoked baseline (amplitude-binned/adaptive TRF; Damsma's IOI/habituation kernel), not to a ridge TRF.
+### 5.3 What is known or likely to be non-diagnostic
+1. **"Beyond linear superposition" ≠ "not evoked".** Doelling & Assaneo 2021: "a leaky integrate-and-fire model is both an oscillator and a model of evoked responses." Rajendran 2017/2020 show adaptation and STRFs (nonlinear evoked) produce beat emphasis. Residual beat-locking after a linear TRF is evidence against *linear* superposition only, and the field moved past linear superposition as the null after Tal 2017. A claim of entrainment is not supported by such a result; a claim of "nonlinear stimulus-locked structure" requires that the result be compared to a nonlinear evoked baseline (amplitude-binned/adaptive TRF; Damsma's IOI/habituation kernel), not to a ridge TRF.
 2. **The residual of a single ridge mTRF is not a clean null.** Residual stimulus-locked variance is expected from feature misspecification (envelope vs spectral flux vs onsets vs beat impulses), lag truncation, shrinkage, latency jitter, non-stationarity across a 4–5 min song, and attention drift. With one presentation per song per subject (NMED-T), kernel estimates are noisy and the residual will contain beat-locked linear leakage. "Real > twin" is therefore nearly guaranteed and uninformative unless the linear family is maximised (multi-feature, per-channel, nested CV with λ and lag range selected out-of-sample, and reported effect sizes vs a *shifted-residual* surrogate as well as a phase-randomised one).
-3. **The reservoir adds no diagnostic power by itself.** The beat-phase modulation index of reservoir spikes is a nonlinear functional of the input EEG; a real > twin difference is a statement about the input's residual, not about the reservoir. Reviewers will ask why ITPC/PLV or a bispectrum of the residual at the beat frequency does not suffice, and will require that the reservoir readout be benchmarked against those trivial statistics and against a shuffled-weights reservoir. A reservoir tuned to the "edge of stability" can also carry slow intrinsic modes; show input-free and surrogate-input runs to rule out self-generated beat-phase concentration.
-4. **Phase-lag-vs-tempo slope is not a discriminator** (Section 2a): Doelling 2019 concede constant-phase linear kernels exist; Damsma 2025 found the data between models. Over 0.9–2.5 Hz with heterogeneous songs, the slope estimate will be dominated by song differences. At most, report it descriptively; do not build a claim on it.
+3. **The reservoir adds no diagnostic power by itself.** The beat-phase modulation index of reservoir spikes is a nonlinear functional of the input EEG; a real > twin difference is a statement about the input's residual, not about the reservoir. The open question is why ITPC/PLV or a bispectrum of the residual at the beat frequency does not suffice; the reservoir readout has to be benchmarked against those trivial statistics and against a shuffled-weights reservoir. A reservoir tuned to the "edge of stability" can also carry slow intrinsic modes; input-free and surrogate-input runs are needed to rule out self-generated beat-phase concentration.
+4. **Phase-lag-vs-tempo slope is not a discriminator** (Section 2a): Doelling 2019 concede constant-phase linear kernels exist; Damsma 2025 found the data between models. Over 0.9–2.5 Hz with heterogeneous songs, the slope estimate will be dominated by song differences. At most, it can be reported descriptively; it does not support a claim.
 5. **Tempo-selective enhancement is non-diagnostic** (Damsma 2025). Any "beat-locking peaks at mid tempi" result will be read as the preferred-rate evoked effect.
-6. **Stimulus controls are mandatory** (López-Madrona 2026): beat-locked residual structure can come from stimulus features absent from the TRF (vocals, percussion transients, harmonic rhythm). Include a stimulus-only analysis (reservoir driven by the audio features) and a rich feature set.
-7. **Statistical power**: NMED-T has N=20 and 10 songs; Nave 2025 shows frequency-tagged beat effects are small (0.03 µV) at N=152. Pre-specify the metric, validate it on synthetic oscillator and evoked twins with NMED-T noise levels, and report Bayes factors or equivalence tests.
+6. **Stimulus controls are mandatory** (López-Madrona 2026): beat-locked residual structure can come from stimulus features absent from the TRF (vocals, percussion transients, harmonic rhythm). A stimulus-only analysis (reservoir driven by the audio features) and a rich feature set are needed.
+7. **Statistical power**: NMED-T has N=20 and 10 songs; Nave 2025 shows frequency-tagged beat effects are small (0.03 µV) at N=152. The metric needs to be pre-specified and validated on synthetic oscillator and evoked twins with NMED-T noise levels, with Bayes factors or equivalence tests reported.
 
-### 5.4 How to make it publishable
-- Reframe: "Does naturalistic-music EEG contain beat-locked structure not captured by a maximal linear encoding model, and is that structure better explained by an adaptive-evoked or an oscillator model?" Fit both families to the residual (or to the data) and compare out-of-sample; the reservoir becomes one of several nonlinear readouts whose sensitivity is characterised on simulated twins.
-- Validate the pipeline on Damsma 2025's public design logic (or simulated GFNN vs adaptive-evoked data) before NMED-T.
-- Anchor to behaviour: relate residual beat-locking to NMED-T tapping consistency per song/subject (Nozaradan 2016; Weineck 2022 precedent).
-- Suitable venues for the reframed, model-comparison version: NeuroImage, PLoS Comput Biol, eNeuro, J Cogn Neurosci. J Neurosci/eLife would need a decisive mechanistic result (e.g., tempo-flexible phase memory or silent-beat responses surviving the adaptive-evoked baseline). As currently framed ("beat-locked structure beyond linear superposition if real > twin"), expect reviewers to call it a known-non-diagnostic rehash of Doelling 2019/Damsma 2025 with a weaker tempo range and an unjustified nonlinear readout.
+### 5.4 How the design could be strengthened
+- Reframing: "Does naturalistic-music EEG contain beat-locked structure not captured by a maximal linear encoding model, and is that structure better explained by an adaptive-evoked or an oscillator model?" Both families are fitted to the residual (or to the data) and compared out-of-sample; the reservoir becomes one of several nonlinear readouts whose sensitivity is characterised on simulated twins.
+- Validation of the pipeline on Damsma 2025's public design logic (or simulated GFNN vs adaptive-evoked data) before NMED-T.
+- Anchoring to behaviour: relating residual beat-locking to NMED-T tapping consistency per song/subject (Nozaradan 2016; Weineck 2022 precedent).
+- A decisive mechanistic result would be, e.g., tempo-flexible phase memory or silent-beat responses surviving the adaptive-evoked baseline. As framed above ("beat-locked structure beyond linear superposition if real > twin"), the proposal amounts to a known-non-diagnostic rehash of Doelling 2019/Damsma 2025 with a weaker tempo range and an unjustified nonlinear readout.
 
 ---
 

@@ -27,7 +27,8 @@ def _robust_pc1(M):
 
 
 q2.pc1 = _robust_pc1          # robustness rows only; the confirmatory module file is not modified
-sys.path.insert(0, '/home/user/dissoAdventureExperiments/chapter5Experiments')
+from paths import RESERVOIR_DIR, WEINECK_DATA, RESULTS
+sys.path.insert(0, RESERVOIR_DIR)
 from experiment_zero import LIFReservoir
 
 FS_TRF = 64.0; FS = 256.0; LAMS = (0.1, 1.0, 10.0, 100.0)
@@ -97,9 +98,9 @@ def participant_scores(drives, fbeat, rng):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--row', required=True, choices=list(ROWS)); ap.add_argument('--feats', required=True)
-    ap.add_argument('--data', default='/home/user/data_local/weineck2022'); ap.add_argument('--subjects', default=','.join(SUBJECTS_ALL)); ap.add_argument('--out', default=None)
+    ap.add_argument('--data', default=WEINECK_DATA); ap.add_argument('--subjects', default=','.join(SUBJECTS_ALL)); ap.add_argument('--out', default=None)
     a = ap.parse_args(); cfg = ROWS[a.row]
-    out_path = a.out or f'/home/user/arspinet-rhythmic-entrainment/weineck/results/robustness/{a.row}.json'; os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    out_path = a.out or f'{RESULTS}/robustness/{a.row}.json'; os.makedirs(os.path.dirname(out_path), exist_ok=True)
     print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] row {a.row} start: {cfg}", flush=True)
     feats, table = load_features(a.feats); sos = butter(4, [0.5, 30.0], btype='band', fs=1000.0, output='sos'); sos_env = butter(4, [0.5, 8.0], btype='band', fs=FS, output='sos')
     res, res_s = make_reservoirs(cfg['seed'], cfg['rho'], cfg['beta'])

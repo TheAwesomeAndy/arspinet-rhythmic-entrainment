@@ -94,7 +94,7 @@ class VarianceShareWithCorrelation(unittest.TestCase):
             self.assertAlmostEqual(v['median'], float(np.median(sh)), 15); self.assertAlmostEqual(v['min'], min(sh), 15); self.assertAlmostEqual(v['max'], max(sh), 15)
 
 
-@unittest.skipUnless(HAVE_STATS, 'sufficient statistics not present (rebuild with identifiability_precompute.py)')
+@unittest.skipUnless(HAVE_STATS, 'sufficient statistics not present: they are not distributed, and the original noise bank cannot be rebuilt (docs/REPRODUCIBILITY.md, section 7)')
 class ComponentCorrelationOnData(unittest.TestCase):
     def test_one_participant_matches_report(self):
         f = os.path.join(D, 'component_correlation.json')
@@ -103,7 +103,7 @@ class ComponentCorrelationOnData(unittest.TestCase):
         self.assertEqual(sim.component_correlation(sim.Store(), subj), rep[subj])
 
 
-@unittest.skipUnless(HAVE_STATS, 'sufficient statistics not present (rebuild with identifiability_precompute.py)')
+@unittest.skipUnless(HAVE_STATS, 'sufficient statistics not present: they are not distributed, and the original noise bank cannot be rebuilt (docs/REPRODUCIBILITY.md, section 7)')
 class ReproduceCommittedCell(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

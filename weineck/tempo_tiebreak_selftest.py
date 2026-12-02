@@ -6,6 +6,7 @@ tagged (max over k in {1,2} of Welch z against neighbouring bins). Accuracy vs c
 distinct tempi. If accurate, mixed-tempo ambiguous trials can be given a tempo for Q1."""
 import sys, json, numpy as np
 from collections import Counter
+from paths import WEINECK_DATA
 from scipy.signal import butter, sosfiltfilt, resample_poly, welch
 from weineck_loader import (load_features, read_block, trials_from_events, participant_blocks,
                             match_trials, FEAT_FS, TRIM_S, TEMPI)
@@ -15,7 +16,7 @@ feats, table = load_features(F)
 FC = ['Fz', 'FC1', 'FC2', 'Cz', 'F3', 'F4', 'C3', 'C4']; fs = 256.0
 sos = butter(4, [0.5, 12.0], btype='band', fs=1000.0, output='sos')
 trials = []
-for b in participant_blocks('/home/user/data_local/weineck2022', subj):
+for b in participant_blocks(WEINECK_DATA, subj):
     raw, ev = read_block(b); trials += [(raw, s, e) for s, e in trials_from_events(ev)]
 durs = [e - s for (_, s, e) in trials]; j, cost, assign = match_trials(durs, table)
 claims = Counter(x for x in assign if x is not None); dup = {x for x, c in claims.items() if c > 1}

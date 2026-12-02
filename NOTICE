@@ -1,0 +1,13 @@
+ARSPI-Net rhythmic entrainment
+Copyright 2026 Andrew A. Lane
+
+This product contains the analysis code that accompanies the article
+
+  Andrew A. Lane. Beat-Locked EEG Measures Stimulus-Locked Processing: Calibrated Bounds on
+  Detecting Neural Entrainment. Under review.
+
+If you use this code, its derived results or the identifiability procedure in published work,
+please cite that article and this repository (see CITATION.cff).
+
+The EEG data analysed here are from Weineck, Wen & Henry (2022), eLife 11:e75515, OSF project
+y5xhs (doi:10.17605/OSF.IO/Y5XHS), licensed CC BY 4.0. They are not redistributed here.

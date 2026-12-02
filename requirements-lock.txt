@@ -1,0 +1,30 @@
+# Complete environment of the EEG study as resolved from requirements.txt on 2026-11-30 (Python 3.13.18).
+# With these versions a fresh clone passed the tests and regenerated every merge output, the figure numbers
+# and numbers.tex byte for byte. Install with: pip install -r requirements-lock.txt
+certifi==2026.11.20
+charset-normalizer==3.5.3
+contourpy==1.4.0
+cycler==0.12.1
+decorator==5.3.2
+fonttools==4.69.1
+h5py==3.16.0
+idna==3.20
+Jinja2==3.1.6
+kiwisolver==1.5.1
+lazy-loader==0.6
+MarkupSafe==3.0.4
+matplotlib==3.11.2
+mne==1.13.2
+numpy==2.5.5
+packaging==26.4
+pillow==13.0.0
+platformdirs==4.14.9
+pooch==1.9.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+requests==2.34.2
+scipy==1.18.1
+threadpoolctl==3.8.0
+tqdm==4.70.1
+tzdata==2026.6
+urllib3==2.8.0

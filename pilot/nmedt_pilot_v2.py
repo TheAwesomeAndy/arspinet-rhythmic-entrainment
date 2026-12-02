@@ -14,6 +14,8 @@ import numpy as np
 import h5py
 from scipy.signal import resample_poly
 from nmedt_pilot import load_song, pc1_component, NOMINAL_BPM
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'weineck'))
+from paths import RESERVOIR_DIR
 
 
 def harmonic_lock(r, phase, ks=(1, 2, 4)):
@@ -30,11 +32,11 @@ def lock_z(r, phase, rng, n_null, fs, ks=(1, 2, 4)):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('mat'); ap.add_argument('--repo', default='/home/user/dissoAdventureExperiments')
+    ap.add_argument('mat'); ap.add_argument('--repo', default=None, help='checkout that holds chapter5Experiments/experiment_zero.py; default: paths.RESERVOIR_DIR')
     ap.add_argument('--n-null', type=int, default=200); ap.add_argument('--seed', type=int, default=42)
     ap.add_argument('--participants', type=int, default=20); ap.add_argument('--out', default=None)
     a = ap.parse_args()
-    sys.path.insert(0, os.path.join(a.repo, 'chapter5Experiments'))
+    sys.path.insert(0, os.path.join(a.repo, 'chapter5Experiments') if a.repo else RESERVOIR_DIR)
     from experiment_zero import LIFReservoir
 
     song = int(os.path.basename(a.mat).split('_')[0].replace('song', ''))

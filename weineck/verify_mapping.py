@@ -12,6 +12,7 @@ import argparse, json, sys, os
 import numpy as np
 from scipy.signal import resample_poly, correlate
 from weineck_loader import load_participant
+from paths import WEINECK_DATA
 
 FC = ['Fz', 'FC1', 'FC2', 'Cz', 'F3', 'F4', 'C3', 'C4']
 
@@ -26,7 +27,7 @@ def xcorr(a, b, fs, lo=-0.5, hi=1.0):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--data', default='/home/user/data_local/weineck2022'); ap.add_argument('--feats', required=True)
+    ap.add_argument('--data', default=WEINECK_DATA); ap.add_argument('--feats', required=True)
     ap.add_argument('--subj', default='10'); ap.add_argument('--trim-side', default='start'); ap.add_argument('--n-null', type=int, default=100); ap.add_argument('--out', default=None)
     a = ap.parse_args()
     trials = load_participant(a.data, a.subj, a.feats, trim_side=a.trim_side, verbose=True)

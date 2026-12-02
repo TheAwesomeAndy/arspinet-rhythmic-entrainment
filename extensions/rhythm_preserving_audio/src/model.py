@@ -1,10 +1,14 @@
 """Loading Stable Audio 3 small-music-base from local files, through the official package.
 
 Weights: stabilityai/stable-audio-3-small-music-base model.safetensors (fp32, sha256
-79691fac2a08a99a229b98963f8377ddc78c16f5c63f7e3a022375c311093ab4), stored on disk as bf16 because of the
-session's disk allowance and upcast to fp32 in memory on load (copy_state_dict -> load_state_dict casts to
-the fp32 parameters). This differs from the official fp32 weights by bf16 rounding; recorded in
-MODEL_CARD.md. Everything else (architecture, sampler, LoRA) is the official code at commit 4007b6f.
+79691fac2a08a99a229b98963f8377ddc78c16f5c63f7e3a022375c311093ab4), stored on disk as bf16 to save disk
+space (base_bf16.safetensors, with the model configuration as base_config.json) and upcast to fp32 in
+memory on load (copy_state_dict -> load_state_dict casts to the fp32 parameters). This differs from the
+official fp32 weights by bf16 rounding. The fp32 -> bf16 conversion step is not in this repository (see
+RESULTS.md, section 6). Everything else (architecture, sampler, LoRA) is the official code at commit 4007b6f.
+
+Location: the directory named by the environment variable RPA_MODEL_DIR; by default a directory
+models/sa3 next to the repository checkout (<parent of the repository>/models/sa3).
 
 Text encoder: T5Gemma (google/t5gemma-b-b-ul2, redistributed in the gated stabilityai/stable-audio-3-
 small-music repo, subfolder t5gemma-b-b-ul2). Pass its local directory as t5_dir. With t5_dir=None the
@@ -19,7 +23,8 @@ import os
 
 import torch
 
-MODEL_DIR = os.environ.get('RPA_MODEL_DIR', '/home/user/models/sa3')
+_REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+MODEL_DIR = os.environ.get('RPA_MODEL_DIR', os.path.join(os.path.dirname(_REPO), 'models', 'sa3'))
 BASE_CKPT = os.path.join(MODEL_DIR, 'base_bf16.safetensors')
 BASE_CONFIG = os.path.join(MODEL_DIR, 'base_config.json')
 T5_DIR = os.path.join(MODEL_DIR, 't5gemma-b-b-ul2')

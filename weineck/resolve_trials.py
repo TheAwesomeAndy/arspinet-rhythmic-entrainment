@@ -28,6 +28,7 @@ from scipy.signal import resample_poly, butter, sosfiltfilt
 from weineck_loader import (load_features, read_block, trials_from_events, participant_blocks,
                             match_trials, FEAT_FS, TRIM_S, TEMPI)
 from mtrf import fit_trf, predict, lag_matrix
+from paths import WEINECK_DATA
 
 SUBJECTS = ['1', '2', '3', '4', '7', '8', '9', '10', '11', '12', '13', '14', '16', '17', '18', '19', '20', '21', '22', '23',
             '24', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34', '35', '36', '37']
@@ -63,7 +64,7 @@ def score(W, F, Y, tmin, tmax):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--data', default='/home/user/data_local/weineck2022'); ap.add_argument('--feats', required=True); ap.add_argument('--fig3', required=True)
+    ap.add_argument('--data', default=WEINECK_DATA); ap.add_argument('--feats', required=True); ap.add_argument('--fig3', required=True)
     ap.add_argument('--subj', default='10'); ap.add_argument('--wide', type=float, default=0.3); ap.add_argument('--lam', type=float, default=1.0)
     ap.add_argument('--tmin', type=float, default=0.0); ap.add_argument('--tmax', type=float, default=0.4); ap.add_argument('--out', default=None)
     a = ap.parse_args()

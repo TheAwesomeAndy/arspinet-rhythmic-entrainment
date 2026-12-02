@@ -15,6 +15,8 @@ import argparse, json, os, sys, time
 import numpy as np
 from scipy.signal import resample_poly, welch
 from nmedt_pilot import load_song, pc1_component, NOMINAL_BPM
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'weineck'))
+from paths import RESERVOIR_DIR
 
 
 def refine_beat_freq(x, fs, f_nom, tol=0.006, harmonics=(1, 2, 4, 8)):
@@ -56,11 +58,11 @@ def phase_randomize(sig, rng):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('mat'); ap.add_argument('--repo', default='/home/user/dissoAdventureExperiments')
+    ap.add_argument('mat'); ap.add_argument('--repo', default=None, help='checkout that holds chapter5Experiments/experiment_zero.py; default: paths.RESERVOIR_DIR')
     ap.add_argument('--seed', type=int, default=42); ap.add_argument('--participants', type=int, default=20)
     ap.add_argument('--out', default=None)
     a = ap.parse_args()
-    sys.path.insert(0, os.path.join(a.repo, 'chapter5Experiments'))
+    sys.path.insert(0, os.path.join(a.repo, 'chapter5Experiments') if a.repo else RESERVOIR_DIR)
     from experiment_zero import LIFReservoir
 
     song = int(os.path.basename(a.mat).split('_')[0].replace('song', ''))

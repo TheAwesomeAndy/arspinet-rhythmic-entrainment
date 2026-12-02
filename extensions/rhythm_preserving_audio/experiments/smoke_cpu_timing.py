@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """CPU feasibility smoke test (ENGINEERING ONLY, not an experiment): load small-music-base through the
 official package, encode / decode one synthetic source with SAME-S, and time audio-to-audio sampling at
-one noise level, with ZERO text embeddings (no text encoder available yet). Measures seconds per sampler
+one noise level, with ZERO text embeddings (no text encoder available). Measures seconds per sampler
 step, encode and decode time, peak RSS. Outputs are not scored and not used anywhere.
 """
 import json, os, resource, sys, time

@@ -1,22 +1,66 @@
 cff-version: 1.2.0
-message: "If you use this code or the identifiability procedure, please cite it as below."
-title: "ARSPI-Net rhythmic entrainment: a pre-registered test of residual beat-locking and an identifiability procedure for encoding-model tests of entrainment"
+message: >-
+  If you use this code, its derived results or the identifiability procedure, please cite the article
+  below and name the commit of this repository that you used.
+title: >-
+  ARSPI-Net rhythmic entrainment: a pre-specified test of residual beat-locking and an identifiability
+  procedure for encoding-model tests of entrainment
 type: software
-# Author list to be confirmed by the authors before release; no names are added here.
 authors:
-  - name: "[Authors to be added]"
-version: "v1.0-tnsre-submission"
-date-released: "2026-11-16"
+  - family-names: Lane
+    given-names: Andrew A.
 repository-code: "https://github.com/TheAwesomeAndy/arspinet-rhythmic-entrainment"
-license: "TBD"
-# Zenodo DOI to be added after the archive is minted, e.g.
-# identifiers:
-#   - type: doi
-#     value: "10.5281/zenodo.XXXXXXX"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+abstract: >-
+  Computational companion of the article "Beat-Locked EEG Measures Stimulus-Locked Processing: Calibrated
+  Bounds on Detecting Neural Entrainment": a two-stage test, specified before the group analyses, of whether
+  the residual of a cross-validated linear encoding model keeps beat-locked power; an equivalence test of a
+  fixed spiking reservoir against its linear input; and a simulated identifiability map of
+  oscillator-versus-evoked encoding-model comparisons at held-out tempi. Contains the analysis plans, code,
+  derived results and the scripts that generate the article's figures and numbers. Code under Apache-2.0;
+  documentation, figures and derived results under CC-BY-4.0.
 keywords:
   - EEG
   - neural entrainment
   - temporal response function
-  - pre-registration
+  - system identification
   - identifiability
   - spiking reservoir
+  - reservoir computing
+  - pre-specified analysis
+preferred-citation:
+  type: article
+  title: >-
+    Beat-Locked EEG Measures Stimulus-Locked Processing: Calibrated Bounds on Detecting Neural
+    Entrainment
+  authors:
+    - family-names: Lane
+      given-names: Andrew A.
+  status: submitted
+references:
+  - type: conference-paper
+    title: "Towards ARSPI-NET: Advancing EEG Feature Extraction with Neuromorphic Algorithms"
+    authors:
+      - family-names: Lane
+        given-names: Andrew
+      - family-names: Tang
+        given-names: Wendy
+      - family-names: Nelson
+        given-names: Brady
+    collection-title: "2024 IEEE Long Island Systems, Applications and Technology Conference (LISAT)"
+    year: 2024
+    doi: "10.1109/LISAT63094.2024.10808138"
+  - type: article
+    title: "Neural synchronization is strongest to the spectral flux of slow music and depends on familiarity and beat salience"
+    authors:
+      - family-names: Weineck
+        given-names: Kristin
+      - family-names: Wen
+        given-names: Olivia Xin
+      - family-names: Henry
+        given-names: Molly J.
+    journal: "eLife"
+    year: 2022
+    doi: "10.7554/eLife.75515"

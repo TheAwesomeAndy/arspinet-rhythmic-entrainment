@@ -8,3 +8,14 @@ data/
 *.mp3
 *.flac
 __pycache__/
+.venv/
+.venv-rpa/
+venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+# the one committed signal excerpt (Fig. 1b)
+!weineck/results/fig1_traces.npz
+# by-products of re-running merge and queue scripts in place
+weineck/results/robustness_table.md
+weineck/results/robustness/.lock_*/

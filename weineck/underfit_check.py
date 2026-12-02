@@ -35,6 +35,7 @@ from scipy.stats import wilcoxon
 from weineck_loader import (load_features, read_block, trials_from_events, participant_blocks,
                             match_trials, TRIM_S, TEMPI)
 from mtrf import lag_matrix
+from paths import WEINECK_DATA
 from tagging import GRID, grid_stats, participant_shuffle_z
 
 FC = ['Fz', 'FC1', 'FC2', 'Cz', 'F3', 'F4', 'C3', 'C4']; FS_TRF = 64.0; FS = 256.0
@@ -107,7 +108,7 @@ def score(drives, fbeat):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--data', default='/home/user/data_local/weineck2022'); ap.add_argument('--feats', required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument('--data', default=WEINECK_DATA); ap.add_argument('--feats', required=True)
     ap.add_argument('--subjects', default=','.join(SUBJECTS_ALL)); ap.add_argument('--out', required=True); ap.add_argument('--seed', type=int, default=0)
     a = ap.parse_args()
     feats, table = load_features(a.feats); sos = butter(4, [0.5, 30.0], btype='band', fs=1000.0, output='sos')

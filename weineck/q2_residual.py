@@ -27,7 +27,8 @@ from weineck_loader import (load_features, read_block, trials_from_events, parti
                             match_trials, FEAT_FS, TRIM_S, TEMPI)
 from mtrf import fit_trf, predict, lag_matrix
 from tagging import tag_z, GRID, grid_stats, participant_shuffle_z
-sys.path.insert(0, '/home/user/dissoAdventureExperiments/chapter5Experiments')
+from paths import RESERVOIR_DIR, WEINECK_DATA
+sys.path.insert(0, RESERVOIR_DIR)
 from experiment_zero import LIFReservoir
 
 FC = ['Fz', 'FC1', 'FC2', 'Cz', 'F3', 'F4', 'C3', 'C4']; FS_TRF = 64.0; FS = 256.0
@@ -54,7 +55,7 @@ def stats_on(drive, f, res, res_s, sos_env):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--data', default='/home/user/data_local/weineck2022'); ap.add_argument('--feats', required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument('--data', default=WEINECK_DATA); ap.add_argument('--feats', required=True)
     ap.add_argument('--subjects', default='10,11,12,13,14,16,17,18'); ap.add_argument('--out', default='results/q2_residual.json'); ap.add_argument('--min-trials', type=int, default=40)
     a = ap.parse_args()
     feats, table = load_features(a.feats)
@@ -106,7 +107,7 @@ def main():
             best = None
             for lam in LAMS:
                 rs = []
-                for v in tr[:min(len(tr), 12)]:                                      # inner folds capped at 12 (as before)
+                for v in tr[:min(len(tr), 12)]:                                      # inner folds capped at 12 (as in the stage-1 runs)
                     W = solve(A_tr - A_i[v], B_tr - B_i[v], lam)
                     rs.append(corr_fc(XL[v] @ W, X64[v]))
                 if best is None or np.mean(rs) > best[1]:
