@@ -4,6 +4,12 @@
 
 Andrew Lane, PhD
 
+**At a glance.** On open music-listening EEG (Weineck, Wen & Henry 2022; 34 participants, 3,300 trials), a cross-validated linear encoding model leaves residual beat-locked power (confirmatory: median δ = 0.228 [0.121, 0.277], 31/34 participants positive, p = 8.0×10⁻⁹). A fixed spiking reservoir, used here as a measurement operator rather than a classifier, is equivalent to its own linear input (90% intervals inside ±0.10). Oscillator-bank models do not beat the TRF at held-out tempi; an identifiability map shows why that comparison is weak.
+
+A separate, non-EEG investigation in [`extensions/rhythm_preserving_audio/`](extensions/rhythm_preserving_audio/) trains two small rectified-flow latent editors and finds that source-latent conditioning improves floor-normalised onset F1 by +0.206 [0.132, 0.283] at matched spectral change (exploratory, synthetic audio, n = 8). The matched comparison lies below the oracle re-synthesis level, a region the frozen rules label “no effective edit.”
+
+[Manuscript draft](docs/manuscript/) · [Fig. 2 (confirmatory test)](docs/figures/tnsre/fig2_confirmatory.png) · [Audio RESULTS.md](extensions/rhythm_preserving_audio/RESULTS.md) · [Reproducibility](docs/REPRODUCIBILITY.md)
+
 This repository is the computational companion of the article above, a study of beat-locked EEG during music
 listening. It holds the
 analysis plan as it was frozen before the group tests, every later plan and decision rule,
